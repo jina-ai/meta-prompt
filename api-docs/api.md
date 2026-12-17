@@ -9,6 +9,7 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Embed text, images, audio, video or PDFs | [POST /v1/embeddings](https://docs.jina.ai/#tag/search-foundation-models/POST/v1/embeddings) |
 | Rerank candidates against a query | [POST /v1/rerank](https://docs.jina.ai/#tag/search-foundation-models/POST/v1/rerank) |
 | Transcribe a document image (OCR) | [POST /v1/chat/completions](https://docs.jina.ai/#tag/generative-models/POST/v1/chat/completions) |
+| Answer a choice, yes/no or score question with jina-decision-v1 | [POST /v1/decisions](https://docs.jina.ai/#tag/decision-models/POST/v1/decisions) |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](https://docs.jina.ai/#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](https://docs.jina.ai/#tag/model-list/GET/v1/models) |
 
@@ -65,7 +66,8 @@ Failures carry a `detail`, a `code` from the table below and the `request_id` to
 | `AUTH_INVALID_API_KEY` | 401 | Invalid API key |
 | `AUTH_INVALID_FORMAT` | 401 | Invalid authorization format |
 | `AUTH_MISSING_API_KEY` | 401 | Authentication required |
-| `AUTHZ_INSUFFICIENT_BALANCE` | 403 | Insufficient account balance |
+| `AUTHZ_CREDIT_LIMIT_REACHED` | 402 | Credit limit reached |
+| `AUTHZ_INSUFFICIENT_BALANCE` | 402 | Insufficient account balance |
 | `AUTHZ_RESOURCE_LIMIT_EXCEEDED` | 403 | Resource limit exceeded for your plan |
 | `RESOURCE_NOT_FOUND` | 404 | <resource_type> '<resource_id>' not found or access denied |
 | `CONFLICT_RESOURCE_BUSY` | 409 | <resource_type> '<resource_id>' is currently being modified |
@@ -789,10 +791,10 @@ Parameters:
 - `preloadUrl` (query, string): URL to preload before scraping. Ignored when no URL is provided.
 - `noServiceWorker` (query, boolean | string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 - `html` (query, string): Raw HTML to convert, instead of fetching a URL. Used when no `url` is given.
-- `base` (query, "initial" | "final", default "initial"): Select base modes of relative URLs. Supported: initial, final
+- `base` (query, "initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (query, string): Base64 encoded PDF.
 - `file` (query, string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed; ignored when no file/PDF is uploaded.
+- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `respondWith` (query, "content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (query, boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` (query, "none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -813,6 +815,7 @@ Parameters:
 - `withIframe` (query, boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (query, boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (query, boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
+- `webBotAuth` (query, boolean | string | "authority" | "target-uri")
 - `setCookies` (query, any | string): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `exportStorageState` (query, boolean | string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `proxyUrl` (query, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
@@ -829,7 +832,7 @@ Parameters:
 - `assertStatusCode` (query, number): Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 - `instruction` (query, string)
 - `jsonSchema` (query, any): Can be any value - string, number, boolean, array or object.
-- `robotsTxt` (query, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
+- `robotsTxt` (query, boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
 - `zeroDataRetention` (query, boolean | string)
 - `respondTiming` (query, "html" | "visible-content" | "mutation-idle" | "resource-idle" | "media-idle" | "network-idle"): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
 - `markdownChunking` (query, "true" | "h1" | "h2" | "h3" | "h4" | "h5" | "structured" | "s1" | "s2" | "s3" | "s4" | "s5" | string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
@@ -894,7 +897,7 @@ Parameters:
 - `X-Md-Strong-Delimiter` (header, string): Strong delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: **, __
 - `X-Md-Link-Style` (header, string): Link style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: inlined, referenced, discarded
 - `X-Md-Link-Reference-Style` (header, string): Link reference style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: full, collapsed, shortcut, discarded
-- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed; ignored when no file/PDF is uploaded.
+- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
 - `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 
@@ -922,10 +925,10 @@ Parameters:
 - `preloadUrl` (query, string): URL to preload before scraping. Ignored when no URL is provided.
 - `noServiceWorker` (query, boolean | string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 - `html` (query, string): Raw HTML to convert, instead of fetching a URL. Used when no `url` is given.
-- `base` (query, "initial" | "final", default "initial"): Select base modes of relative URLs. Supported: initial, final
+- `base` (query, "initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (query, string): Base64 encoded PDF.
 - `file` (query, string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed; ignored when no file/PDF is uploaded.
+- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `respondWith` (query, "content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (query, boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` (query, "none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -946,6 +949,7 @@ Parameters:
 - `withIframe` (query, boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (query, boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (query, boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
+- `webBotAuth` (query, boolean | string | "authority" | "target-uri")
 - `setCookies` (query, any | string): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `exportStorageState` (query, boolean | string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `proxyUrl` (query, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
@@ -962,7 +966,7 @@ Parameters:
 - `assertStatusCode` (query, number): Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 - `instruction` (query, string)
 - `jsonSchema` (query, any): Can be any value - string, number, boolean, array or object.
-- `robotsTxt` (query, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
+- `robotsTxt` (query, boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
 - `zeroDataRetention` (query, boolean | string)
 - `respondTiming` (query, "html" | "visible-content" | "mutation-idle" | "resource-idle" | "media-idle" | "network-idle"): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
 - `markdownChunking` (query, "true" | "h1" | "h2" | "h3" | "h4" | "h5" | "structured" | "s1" | "s2" | "s3" | "s4" | "s5" | string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
@@ -1027,7 +1031,7 @@ Parameters:
 - `X-Md-Strong-Delimiter` (header, string): Strong delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: **, __
 - `X-Md-Link-Style` (header, string): Link style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: inlined, referenced, discarded
 - `X-Md-Link-Reference-Style` (header, string): Link reference style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: full, collapsed, shortcut, discarded
-- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed; ignored when no file/PDF is uploaded.
+- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
 - `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 
@@ -1036,10 +1040,10 @@ Request body (`application/json`):
 - `preloadUrl` (string): URL to preload before scraping. Ignored when no URL is provided.
 - `noServiceWorker` (boolean | string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 - `html` (string): Raw HTML to convert, instead of fetching a URL. Used when no `url` is given.
-- `base` ("initial" | "final", default "initial"): Select base modes of relative URLs. Supported: initial, final
+- `base` ("initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (string): Base64 encoded PDF.
 - `file` (string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed; ignored when no file/PDF is uploaded.
+- `page` (number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `respondWith` ("content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` ("none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -1060,6 +1064,7 @@ Request body (`application/json`):
 - `withIframe` (boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
+- `webBotAuth` (boolean | string | "authority" | "target-uri")
 - `setCookies` (array<any | string>): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `storageState` (StorageState)
   - `cookies` (array<Cookie>, default [])
@@ -1096,7 +1101,7 @@ Request body (`application/json`):
   - `hasTouch` (boolean)
 - `instruction` (string)
 - `jsonSchema` (any): Can be any value - string, number, boolean, array or object.
-- `robotsTxt` (string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
+- `robotsTxt` (boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
 - `zeroDataRetention` (boolean | string)
 - `markdown` (TurnDownTweakableOptions)
   - `headingStyle` ("setext" | "atx"): Turndown options > headingStyle
@@ -1159,7 +1164,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1182,7 +1188,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1287,7 +1294,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1332,7 +1340,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1376,7 +1385,39 @@ Responses:
 - `200`: An OpenAI chat completion, or a stream of `chat.completion.chunk` events when `stream` is true.
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `404`: Not Found: `RESOURCE_NOT_FOUND`
+- `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
+- `422`: The request body failed schema validation. `errors` names each field.
+- `429`: Too Many Requests: `RATE_CONCURRENCY_LIMIT_EXCEEDED`, `RATE_IP_LIMIT_EXCEEDED`, `RATE_REQUEST_LIMIT_EXCEEDED`, `RATE_TOKEN_LIMIT_EXCEEDED`
+- `500`: Internal Server Error: `INTERNAL_ERROR`
+- `503`: Service Unavailable: `SERVICE_UNAVAILABLE`
+- `504`: Gateway Timeout: `SERVICE_TIMEOUT`
+
+### Decision Models
+
+Ask named questions about one state and get a probability for every option. A question is a `choice` among named options, a `noul` (a yes/no question), or a `score` against criteria; one request can ask many, and the answers come back under the same names.
+
+The request and response follow the System One schema, and the same endpoint also answers at `POST /v1/systemone`, the path typesafe-sdk calls: an SDK client works by pointing its base URL here and setting `model` to `jina-decision-v1`. Only `usage.input_tokens` is billed, counting the state once per request plus each question's own text; output tokens are free.
+
+#### POST https://api.jina.ai/v1/decisions
+
+**Decisions**
+
+Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+
+Request body (`application/json`, required):
+- `state` (string | object | array<any>, required)
+- `model` (string, required): The model to use.
+- `questions` (object, required)
+
+Responses:
+- `200`: Successful Response
+- `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
+- `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1410,7 +1451,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1432,7 +1474,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1454,7 +1497,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1476,7 +1520,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1498,7 +1543,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.
@@ -1520,7 +1566,8 @@ Responses:
 - `200`: Successful Response
 - `400`: Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`
 - `401`: Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`
-- `403`: Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
+- `402`: Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`
+- `403`: Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`
 - `404`: Not Found: `RESOURCE_NOT_FOUND`
 - `409`: Conflict: `CONFLICT_RESOURCE_BUSY`
 - `422`: The request body failed schema validation. `errors` names each field.

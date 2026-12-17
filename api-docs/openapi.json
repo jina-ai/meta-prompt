@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Jina AI API",
-    "description": "Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the Search Foundation models (`api.jina.ai`).\n\n| I want to | Endpoint |\n|---|---|\n| Read a web page or PDF as LLM-friendly Markdown | [GET r.jina.ai/{url}](#tag/reader/GET/{url}) · [POST r.jina.ai](#tag/reader/POST/) |\n| Search the web and get the result pages as text | [GET s.jina.ai/{q}](#tag/search/GET/{q}) · [POST s.jina.ai/search](#tag/search/POST/search) |\n| Embed text, images, audio, video or PDFs | [POST /v1/embeddings](#tag/search-foundation-models/POST/v1/embeddings) |\n| Rerank candidates against a query | [POST /v1/rerank](#tag/search-foundation-models/POST/v1/rerank) |\n| Transcribe a document image (OCR) | [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |\n| Embed a large dataset asynchronously | [POST /v1/batch/embeddings](#tag/batch-embeddings/POST/v1/batch/embeddings) |\n| See which models exist and what they cost | [GET /v1/models](#tag/model-list/GET/v1/models) |\n\n**Authentication.** Send `Authorization: Bearer <your Jina API key>`. Get a key at https://jina.ai/?sui=apikey. Reader also answers without a key, at a lower rate limit; Search needs one.\n\n**EU.** `eu.r.jina.ai` and `eu.s.jina.ai` keep all processing inside the EU.\n\n**For LLMs.** `curl docs.jina.ai` returns the meta-prompt, a plain-text guide to these APIs written for coding agents. This reference as Markdown: `curl docs.jina.ai/api.md`.\n\n**Rate limits.** r.jina.ai 500 RPM (5k premium), s.jina.ai 100 RPM (1k premium).\n\n_Merged from https://api.jina.ai/openapi.json, https://r.jina.ai/openapi.json, https://s.jina.ai/openapi.json. Plain text: https://docs.jina.ai/api.md. Spec: https://docs.jina.ai/openapi.json._\n\nBest-in-class embeddings, rerankers and document models for multilingual and multimodal search.\n\n## Capabilities\n\n- **Text embeddings** — dense vectors for semantic search, similarity, clustering and classification, in 100+ languages.\n- **Multimodal embeddings** — images, video, audio and PDFs embedded into the same space as text, so a query in one modality retrieves another.\n- **Reranking** — score a query against a candidate set and reorder it; more accurate than embedding similarity, and the usual second stage after it.\n- **Document OCR** — read a page image and return its content as text or markdown, with tables and layout preserved, over the OpenAI chat completions schema.\n- **Batch embeddings** — the same embedding models over JSONL, asynchronously, for workloads too large to send inline.\n\n## Authentication\n\nEvery endpoint except `GET /v1/models` requires a key:\n\n```\nAuthorization: Bearer jina_YOUR_API_KEY\n```\n\nGet one at [jina.ai/api-dashboard/key-manager](https://jina.ai/api-dashboard/key-manager).\n\n## Rate limits\n\nRequests per minute and tokens per minute. Anything over a limit answers `429`.\n\n| Endpoint | Free | Paid | Premium |\n|---|---|---|---|\n| `/v1/embeddings` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |\n| `/v1/rerank` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |\n| `/v1/chat/completions` | 100 RPM · 500K TPM | 100 RPM · 5M TPM | 1,000 RPM · 50M TPM |\n\n## Errors\n\nFailures carry a `detail`, a `code` from the table below and the `request_id` to quote in a support request. `/v1/chat/completions` is the exception: it answers in OpenAI's error envelope, with the same code inside it.\n\n| Code | Status | Meaning |\n|---|---|---|\n| `INPUT_INVALID_LABELS` | 400 | Invalid training labels |\n| `INPUT_LABEL_LIMIT_EXCEEDED` | 400 | Label limit exceeded: <current> labels provided, maximum <limit> allowed for your plan |\n| `INPUT_MODEL_NOT_FOUND` | 400 | Model '<model>' not found |\n| `INPUT_TOKEN_LIMIT_EXCEEDED` | 400 | Input text exceeds the model's maximum of <max_tokens> tokens |\n| `AUTH_INVALID_API_KEY` | 401 | Invalid API key |\n| `AUTH_INVALID_FORMAT` | 401 | Invalid authorization format |\n| `AUTH_MISSING_API_KEY` | 401 | Authentication required |\n| `AUTHZ_INSUFFICIENT_BALANCE` | 403 | Insufficient account balance |\n| `AUTHZ_RESOURCE_LIMIT_EXCEEDED` | 403 | Resource limit exceeded for your plan |\n| `RESOURCE_NOT_FOUND` | 404 | <resource_type> '<resource_id>' not found or access denied |\n| `CONFLICT_RESOURCE_BUSY` | 409 | <resource_type> '<resource_id>' is currently being modified |\n| `RATE_CONCURRENCY_LIMIT_EXCEEDED` | 429 | Concurrency limit exceeded: <current>/<limit> concurrent requests |\n| `RATE_IP_LIMIT_EXCEEDED` | 429 | IP rate limit exceeded |\n| `RATE_REQUEST_LIMIT_EXCEEDED` | 429 | Request rate limit exceeded: <current>/<limit> requests per minute |\n| `RATE_TOKEN_LIMIT_EXCEEDED` | 429 | Token rate limit exceeded: <current>/<limit> tokens per minute |\n| `INTERNAL_ERROR` | 500 | An unexpected error occurred |\n| `SERVICE_UNAVAILABLE` | 503 | Service temporarily unavailable |\n| `SERVICE_TIMEOUT` | 504 | Service request timed out |",
-    "version": "2026.10.13.1624"
+    "description": "Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the Search Foundation models (`api.jina.ai`).\n\n| I want to | Endpoint |\n|---|---|\n| Read a web page or PDF as LLM-friendly Markdown | [GET r.jina.ai/{url}](#tag/reader/GET/{url}) · [POST r.jina.ai](#tag/reader/POST/) |\n| Search the web and get the result pages as text | [GET s.jina.ai/{q}](#tag/search/GET/{q}) · [POST s.jina.ai/search](#tag/search/POST/search) |\n| Embed text, images, audio, video or PDFs | [POST /v1/embeddings](#tag/search-foundation-models/POST/v1/embeddings) |\n| Rerank candidates against a query | [POST /v1/rerank](#tag/search-foundation-models/POST/v1/rerank) |\n| Transcribe a document image (OCR) | [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |\n| Answer a choice, yes/no or score question with jina-decision-v1 | [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |\n| Embed a large dataset asynchronously | [POST /v1/batch/embeddings](#tag/batch-embeddings/POST/v1/batch/embeddings) |\n| See which models exist and what they cost | [GET /v1/models](#tag/model-list/GET/v1/models) |\n\n**Authentication.** Send `Authorization: Bearer <your Jina API key>`. Get a key at https://jina.ai/?sui=apikey. Reader also answers without a key, at a lower rate limit; Search needs one.\n\n**EU.** `eu.r.jina.ai` and `eu.s.jina.ai` keep all processing inside the EU.\n\n**For LLMs.** `curl docs.jina.ai` returns the meta-prompt, a plain-text guide to these APIs written for coding agents. This reference as Markdown: `curl docs.jina.ai/api.md`.\n\n**Rate limits.** r.jina.ai 500 RPM (5k premium), s.jina.ai 100 RPM (1k premium).\n\n_Merged from https://api.jina.ai/openapi.json, https://r.jina.ai/openapi.json, https://s.jina.ai/openapi.json. Plain text: https://docs.jina.ai/api.md. Spec: https://docs.jina.ai/openapi.json._\n\nBest-in-class embeddings, rerankers and document models for multilingual and multimodal search.\n\n## Capabilities\n\n- **Text embeddings** — dense vectors for semantic search, similarity, clustering and classification, in 100+ languages.\n- **Multimodal embeddings** — images, video, audio and PDFs embedded into the same space as text, so a query in one modality retrieves another.\n- **Reranking** — score a query against a candidate set and reorder it; more accurate than embedding similarity, and the usual second stage after it.\n- **Document OCR** — read a page image and return its content as text or markdown, with tables and layout preserved, over the OpenAI chat completions schema.\n- **Batch embeddings** — the same embedding models over JSONL, asynchronously, for workloads too large to send inline.\n\n## Authentication\n\nEvery endpoint except `GET /v1/models` requires a key:\n\n```\nAuthorization: Bearer jina_YOUR_API_KEY\n```\n\nGet one at [jina.ai/api-dashboard/key-manager](https://jina.ai/api-dashboard/key-manager).\n\n## Rate limits\n\nRequests per minute and tokens per minute. Anything over a limit answers `429`.\n\n| Endpoint | Free | Paid | Premium |\n|---|---|---|---|\n| `/v1/embeddings` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |\n| `/v1/rerank` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |\n| `/v1/chat/completions` | 100 RPM · 500K TPM | 100 RPM · 5M TPM | 1,000 RPM · 50M TPM |\n\n## Errors\n\nFailures carry a `detail`, a `code` from the table below and the `request_id` to quote in a support request. `/v1/chat/completions` is the exception: it answers in OpenAI's error envelope, with the same code inside it.\n\n| Code | Status | Meaning |\n|---|---|---|\n| `INPUT_INVALID_LABELS` | 400 | Invalid training labels |\n| `INPUT_LABEL_LIMIT_EXCEEDED` | 400 | Label limit exceeded: <current> labels provided, maximum <limit> allowed for your plan |\n| `INPUT_MODEL_NOT_FOUND` | 400 | Model '<model>' not found |\n| `INPUT_TOKEN_LIMIT_EXCEEDED` | 400 | Input text exceeds the model's maximum of <max_tokens> tokens |\n| `AUTH_INVALID_API_KEY` | 401 | Invalid API key |\n| `AUTH_INVALID_FORMAT` | 401 | Invalid authorization format |\n| `AUTH_MISSING_API_KEY` | 401 | Authentication required |\n| `AUTHZ_CREDIT_LIMIT_REACHED` | 402 | Credit limit reached |\n| `AUTHZ_INSUFFICIENT_BALANCE` | 402 | Insufficient account balance |\n| `AUTHZ_RESOURCE_LIMIT_EXCEEDED` | 403 | Resource limit exceeded for your plan |\n| `RESOURCE_NOT_FOUND` | 404 | <resource_type> '<resource_id>' not found or access denied |\n| `CONFLICT_RESOURCE_BUSY` | 409 | <resource_type> '<resource_id>' is currently being modified |\n| `RATE_CONCURRENCY_LIMIT_EXCEEDED` | 429 | Concurrency limit exceeded: <current>/<limit> concurrent requests |\n| `RATE_IP_LIMIT_EXCEEDED` | 429 | IP rate limit exceeded |\n| `RATE_REQUEST_LIMIT_EXCEEDED` | 429 | Request rate limit exceeded: <current>/<limit> requests per minute |\n| `RATE_TOKEN_LIMIT_EXCEEDED` | 429 | Token rate limit exceeded: <current>/<limit> tokens per minute |\n| `INTERNAL_ERROR` | 500 | An unexpected error occurred |\n| `SERVICE_UNAVAILABLE` | 503 | Service temporarily unavailable |\n| `SERVICE_TIMEOUT` | 504 | Service request timed out |",
+    "version": "2026.12.11.0414"
   },
   "servers": [
     {
@@ -1333,7 +1333,12 @@
           },
           {}
         ],
-        "x-scalar-ignore": true
+        "x-scalar-ignore": true,
+        "servers": [
+          {
+            "url": "https://r.jina.ai"
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -3080,13 +3085,13 @@
             "HTTPBearer": []
           },
           {}
+        ],
+        "servers": [
+          {
+            "url": "https://r.jina.ai"
+          }
         ]
-      },
-      "servers": [
-        {
-          "url": "https://r.jina.ai"
-        }
-      ]
+      }
     },
     "/{url}": {
       "get": {
@@ -9009,7 +9014,7 @@
                   "$ref": "#/components/schemas/Search_enum@0x0e"
                 }
               ],
-              "default": "initial"
+              "default": "final"
             },
             "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
           },
@@ -9017,7 +9022,7 @@
             "name": "pdf",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -9037,7 +9042,7 @@
             "name": "file",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -9060,17 +9065,17 @@
             "schema": {
               "type": "number"
             },
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
           },
           {
             "name": "respondWith",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x10"
+                      "$ref": "#/components/schemas/Search_enum@0x11"
                     }
                   ]
                 },
@@ -9088,7 +9093,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                 }
               ]
             },
@@ -9100,7 +9105,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x12"
+                  "$ref": "#/components/schemas/Search_enum@0x13"
                 }
               ],
               "default": "all"
@@ -9113,7 +9118,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x13"
+                  "$ref": "#/components/schemas/Search_enum@0x14"
                 }
               ],
               "default": "link"
@@ -9126,7 +9131,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x14"
+                  "$ref": "#/components/schemas/Search_enum@0x15"
                 }
               ]
             },
@@ -9138,7 +9143,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x15"
+                  "$ref": "#/components/schemas/Search_enum@0x16"
                 }
               ],
               "default": "all"
@@ -9149,11 +9154,11 @@
             "name": "withLinksSummary",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -9216,11 +9221,11 @@
             "name": "noGfm",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -9279,11 +9284,11 @@
             "name": "withIframe",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -9319,10 +9324,32 @@
             "description": "Enable skipping SSL certificate verification. (violates security best practices)"
           },
           {
+            "name": "webBotAuth",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_enum@0x17"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "name": "setCookies",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "description": "Can be any value - string, number, boolean, array or object.",
                   "nullable": true
@@ -9388,7 +9415,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2a"
+                  "$ref": "#/components/schemas/Search_enum@0x2c"
                 }
               ]
             },
@@ -9469,7 +9496,18 @@
             "name": "robotsTxt",
             "in": "query",
             "schema": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
           },
@@ -9490,7 +9528,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x25"
+                  "$ref": "#/components/schemas/Search_enum@0x27"
                 }
               ]
             },
@@ -9500,11 +9538,11 @@
             "name": "markdownChunking",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x26"
+                      "$ref": "#/components/schemas/Search_enum@0x28"
                     }
                   ]
                 },
@@ -9579,7 +9617,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x29"
+                  "$ref": "#/components/schemas/Search_enum@0x2b"
                 }
               ],
               "default": "web"
@@ -9610,7 +9648,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2b"
+                  "$ref": "#/components/schemas/Search_enum@0x2d"
                 }
               ]
             },
@@ -10029,7 +10067,7 @@
           },
           {
             "name": "X-Page",
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded.",
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document.",
             "in": "header",
             "schema": {
               "type": "string"
@@ -10081,7 +10119,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x33"
+                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x35"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -10104,7 +10142,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x34"
+                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x36"
                     }
                   ]
                 }
@@ -10119,7 +10157,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ParamValidationError@0x35"
+                      "$ref": "#/components/schemas/Search_ParamValidationError@0x37"
                     }
                   ]
                 }
@@ -10132,18 +10170,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
+                  "anyOf": [
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x36"
+                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x38"
                         }
                       ]
                     },
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x37"
+                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x39"
                         }
                       ]
                     }
@@ -10160,7 +10198,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x38"
+                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x3a"
                     }
                   ]
                 }
@@ -10175,7 +10213,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x39"
+                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x3b"
                     }
                   ]
                 }
@@ -10190,7 +10228,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3a"
+                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3c"
                     }
                   ]
                 }
@@ -10205,7 +10243,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3b"
+                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3d"
                     }
                   ]
                 }
@@ -10220,7 +10258,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3c"
+                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3e"
                     }
                   ]
                 }
@@ -10235,7 +10273,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3d"
+                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3f"
                     }
                   ]
                 }
@@ -10304,7 +10342,7 @@
                   "$ref": "#/components/schemas/Search_enum@0x0e"
                 }
               ],
-              "default": "initial"
+              "default": "final"
             },
             "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
           },
@@ -10312,7 +10350,7 @@
             "name": "pdf",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -10332,7 +10370,7 @@
             "name": "file",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -10355,17 +10393,17 @@
             "schema": {
               "type": "number"
             },
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
           },
           {
             "name": "respondWith",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x10"
+                      "$ref": "#/components/schemas/Search_enum@0x11"
                     }
                   ]
                 },
@@ -10383,7 +10421,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                 }
               ]
             },
@@ -10395,7 +10433,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x12"
+                  "$ref": "#/components/schemas/Search_enum@0x13"
                 }
               ],
               "default": "all"
@@ -10408,7 +10446,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x13"
+                  "$ref": "#/components/schemas/Search_enum@0x14"
                 }
               ],
               "default": "link"
@@ -10421,7 +10459,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x14"
+                  "$ref": "#/components/schemas/Search_enum@0x15"
                 }
               ]
             },
@@ -10433,7 +10471,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x15"
+                  "$ref": "#/components/schemas/Search_enum@0x16"
                 }
               ],
               "default": "all"
@@ -10444,11 +10482,11 @@
             "name": "withLinksSummary",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -10511,11 +10549,11 @@
             "name": "noGfm",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -10574,11 +10612,11 @@
             "name": "withIframe",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -10614,10 +10652,32 @@
             "description": "Enable skipping SSL certificate verification. (violates security best practices)"
           },
           {
+            "name": "webBotAuth",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_enum@0x17"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "name": "setCookies",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "description": "Can be any value - string, number, boolean, array or object.",
                   "nullable": true
@@ -10683,7 +10743,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2a"
+                  "$ref": "#/components/schemas/Search_enum@0x2c"
                 }
               ]
             },
@@ -10764,7 +10824,18 @@
             "name": "robotsTxt",
             "in": "query",
             "schema": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
           },
@@ -10785,7 +10856,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x25"
+                  "$ref": "#/components/schemas/Search_enum@0x27"
                 }
               ]
             },
@@ -10795,11 +10866,11 @@
             "name": "markdownChunking",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x26"
+                      "$ref": "#/components/schemas/Search_enum@0x28"
                     }
                   ]
                 },
@@ -10874,7 +10945,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x29"
+                  "$ref": "#/components/schemas/Search_enum@0x2b"
                 }
               ],
               "default": "web"
@@ -10905,7 +10976,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2b"
+                  "$ref": "#/components/schemas/Search_enum@0x2d"
                 }
               ]
             },
@@ -11324,7 +11395,7 @@
           },
           {
             "name": "X-Page",
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded.",
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document.",
             "in": "header",
             "schema": {
               "type": "string"
@@ -11356,10 +11427,10 @@
                     "$ref": "#/components/schemas/Search_JinaEmbeddingsAuthDTO@0x0c"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x27"
+                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x29"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x28"
+                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x2a"
                   },
                   {
                     "type": "object",
@@ -11367,7 +11438,7 @@
                       "type": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x29"
+                            "$ref": "#/components/schemas/Search_enum@0x2b"
                           }
                         ],
                         "default": "web",
@@ -11384,7 +11455,7 @@
                       "engine": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2a"
+                            "$ref": "#/components/schemas/Search_enum@0x2c"
                           }
                         ],
                         "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -11392,7 +11463,7 @@
                       "provider": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2b"
+                            "$ref": "#/components/schemas/Search_enum@0x2d"
                           }
                         ],
                         "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -11411,7 +11482,7 @@
                       },
                       "page": {
                         "type": "number",
-                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                       },
                       "fallback": {
                         "type": "boolean",
@@ -11437,10 +11508,10 @@
                     "$ref": "#/components/schemas/Search_JinaEmbeddingsAuthDTO@0x0c"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x27"
+                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x29"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x28"
+                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x2a"
                   },
                   {
                     "type": "object",
@@ -11448,7 +11519,7 @@
                       "type": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x29"
+                            "$ref": "#/components/schemas/Search_enum@0x2b"
                           }
                         ],
                         "default": "web",
@@ -11465,7 +11536,7 @@
                       "engine": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2a"
+                            "$ref": "#/components/schemas/Search_enum@0x2c"
                           }
                         ],
                         "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -11473,7 +11544,7 @@
                       "provider": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2b"
+                            "$ref": "#/components/schemas/Search_enum@0x2d"
                           }
                         ],
                         "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -11492,7 +11563,7 @@
                       },
                       "page": {
                         "type": "number",
-                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                       },
                       "fallback": {
                         "type": "boolean",
@@ -11541,11 +11612,11 @@
                         "$ref": "#/components/schemas/Search_enum@0x0e"
                       }
                     ],
-                    "default": "initial",
+                    "default": "final",
                     "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
                   },
                   "pdf": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
@@ -11561,7 +11632,7 @@
                     "description": "Base64 encoded PDF."
                   },
                   "file": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
@@ -11578,14 +11649,14 @@
                   },
                   "page": {
                     "type": "number",
-                    "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                    "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                   },
                   "respondWith": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x10"
+                            "$ref": "#/components/schemas/Search_enum@0x11"
                           }
                         ]
                       },
@@ -11599,7 +11670,7 @@
                   "withGeneratedAlt": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                        "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                       }
                     ],
                     "description": "Enable automatic alt-text generating for images without an meaningful alt-text.\n\nNote: Does not work when `X-Respond-With` is specified"
@@ -11607,7 +11678,7 @@
                   "retainImages": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x12"
+                        "$ref": "#/components/schemas/Search_enum@0x13"
                       }
                     ],
                     "default": "all",
@@ -11616,7 +11687,7 @@
                   "retainMedia": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x13"
+                        "$ref": "#/components/schemas/Search_enum@0x14"
                       }
                     ],
                     "default": "link",
@@ -11625,7 +11696,7 @@
                   "preset": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x14"
+                        "$ref": "#/components/schemas/Search_enum@0x15"
                       }
                     ],
                     "description": "Apply a preset configuration for common scenarios.\n\nSupported presets:\n- reader: optimized for display to human users\n- index: optimized for semantic indexing\n- research: optimized for academic/research AI agents\n- agent: optimized for day-to-day AI agents\n- spider: optimized for recursive site crawling\n\nPreset values are applied only to options not explicitly set by the caller."
@@ -11633,18 +11704,18 @@
                   "retainLinks": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x15"
+                        "$ref": "#/components/schemas/Search_enum@0x16"
                       }
                     ],
                     "default": "all",
                     "description": "Link retention modes.\n\nSupported modes: \n- all: all links\n- none: no links\n- text: only link text\n- gpt-oss: gpt-oss link citation format `【{id}†.*】`"
                   },
                   "withLinksSummary": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -11687,11 +11758,11 @@
                     "description": "Temporarily detach elements with computed `display:none` before snapshotting, then restore them.\n\nRequires the browser engine and disables caching."
                   },
                   "noGfm": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -11726,11 +11797,11 @@
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
                   },
                   "withIframe": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -11756,8 +11827,26 @@
                     ],
                     "description": "Enable skipping SSL certificate verification. (violates security best practices)"
                   },
+                  "webBotAuth": {
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                          }
+                        ]
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_enum@0x17"
+                          }
+                        ]
+                      }
+                    ]
+                  },
                   "setCookies": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "description": "Can be any value - string, number, boolean, array or object.",
                         "nullable": true
@@ -11799,7 +11888,7 @@
                   "engine": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x2a"
+                        "$ref": "#/components/schemas/Search_enum@0x2c"
                       }
                     ],
                     "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -11840,7 +11929,18 @@
                     "nullable": true
                   },
                   "robotsTxt": {
-                    "type": "string",
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
                     "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
                   },
                   "zeroDataRetention": {
@@ -11853,17 +11953,17 @@
                   "respondTiming": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x25"
+                        "$ref": "#/components/schemas/Search_enum@0x27"
                       }
                     ],
                     "description": "Explicitly specify the respond timing. One of the following:\n\n- html: directly return unrendered HTML\n- visible-content: return immediately when any content becomes available\n- mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s\n- resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s\n- media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s\n- network-idle: wait for full load of webpage, also known as networkidle0."
                   },
                   "markdownChunking": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x26"
+                            "$ref": "#/components/schemas/Search_enum@0x28"
                           }
                         ]
                       },
@@ -11905,7 +12005,7 @@
                   "type": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x29"
+                        "$ref": "#/components/schemas/Search_enum@0x2b"
                       }
                     ],
                     "default": "web",
@@ -11922,7 +12022,7 @@
                   "provider": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x2b"
+                        "$ref": "#/components/schemas/Search_enum@0x2d"
                       }
                     ],
                     "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -11985,7 +12085,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x33"
+                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x35"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -12008,7 +12108,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x34"
+                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x36"
                     }
                   ]
                 }
@@ -12023,7 +12123,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ParamValidationError@0x35"
+                      "$ref": "#/components/schemas/Search_ParamValidationError@0x37"
                     }
                   ]
                 }
@@ -12036,18 +12136,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
+                  "anyOf": [
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x36"
+                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x38"
                         }
                       ]
                     },
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x37"
+                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x39"
                         }
                       ]
                     }
@@ -12064,7 +12164,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x38"
+                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x3a"
                     }
                   ]
                 }
@@ -12079,7 +12179,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x39"
+                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x3b"
                     }
                   ]
                 }
@@ -12094,7 +12194,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3a"
+                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3c"
                     }
                   ]
                 }
@@ -12109,7 +12209,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3b"
+                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3d"
                     }
                   ]
                 }
@@ -12124,7 +12224,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3c"
+                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3e"
                     }
                   ]
                 }
@@ -12139,7 +12239,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3d"
+                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3f"
                     }
                   ]
                 }
@@ -12216,7 +12316,7 @@
                   "$ref": "#/components/schemas/Search_enum@0x0e"
                 }
               ],
-              "default": "initial"
+              "default": "final"
             },
             "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
           },
@@ -12224,7 +12324,7 @@
             "name": "pdf",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -12244,7 +12344,7 @@
             "name": "file",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -12267,17 +12367,17 @@
             "schema": {
               "type": "number"
             },
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
           },
           {
             "name": "respondWith",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x10"
+                      "$ref": "#/components/schemas/Search_enum@0x11"
                     }
                   ]
                 },
@@ -12295,7 +12395,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                 }
               ]
             },
@@ -12307,7 +12407,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x12"
+                  "$ref": "#/components/schemas/Search_enum@0x13"
                 }
               ],
               "default": "all"
@@ -12320,7 +12420,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x13"
+                  "$ref": "#/components/schemas/Search_enum@0x14"
                 }
               ],
               "default": "link"
@@ -12333,7 +12433,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x14"
+                  "$ref": "#/components/schemas/Search_enum@0x15"
                 }
               ]
             },
@@ -12345,7 +12445,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x15"
+                  "$ref": "#/components/schemas/Search_enum@0x16"
                 }
               ],
               "default": "all"
@@ -12356,11 +12456,11 @@
             "name": "withLinksSummary",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -12423,11 +12523,11 @@
             "name": "noGfm",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -12486,11 +12586,11 @@
             "name": "withIframe",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -12526,10 +12626,32 @@
             "description": "Enable skipping SSL certificate verification. (violates security best practices)"
           },
           {
+            "name": "webBotAuth",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_enum@0x17"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "name": "setCookies",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "description": "Can be any value - string, number, boolean, array or object.",
                   "nullable": true
@@ -12595,7 +12717,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2a"
+                  "$ref": "#/components/schemas/Search_enum@0x2c"
                 }
               ]
             },
@@ -12676,7 +12798,18 @@
             "name": "robotsTxt",
             "in": "query",
             "schema": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
           },
@@ -12697,7 +12830,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x25"
+                  "$ref": "#/components/schemas/Search_enum@0x27"
                 }
               ]
             },
@@ -12707,11 +12840,11 @@
             "name": "markdownChunking",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x26"
+                      "$ref": "#/components/schemas/Search_enum@0x28"
                     }
                   ]
                 },
@@ -12786,7 +12919,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x29"
+                  "$ref": "#/components/schemas/Search_enum@0x2b"
                 }
               ],
               "default": "web"
@@ -12817,7 +12950,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2b"
+                  "$ref": "#/components/schemas/Search_enum@0x2d"
                 }
               ]
             },
@@ -13235,7 +13368,7 @@
           },
           {
             "name": "X-Page",
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded.",
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document.",
             "in": "header",
             "schema": {
               "type": "string"
@@ -13287,7 +13420,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x3e"
+                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x40"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -13310,7 +13443,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x34"
+                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x36"
                     }
                   ]
                 }
@@ -13325,7 +13458,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ParamValidationError@0x35"
+                      "$ref": "#/components/schemas/Search_ParamValidationError@0x37"
                     }
                   ]
                 }
@@ -13338,18 +13471,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
+                  "anyOf": [
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x36"
+                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x38"
                         }
                       ]
                     },
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x37"
+                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x39"
                         }
                       ]
                     }
@@ -13366,7 +13499,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x38"
+                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x3a"
                     }
                   ]
                 }
@@ -13381,7 +13514,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x39"
+                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x3b"
                     }
                   ]
                 }
@@ -13396,7 +13529,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3a"
+                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3c"
                     }
                   ]
                 }
@@ -13411,7 +13544,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3b"
+                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3d"
                     }
                   ]
                 }
@@ -13426,7 +13559,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3c"
+                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3e"
                     }
                   ]
                 }
@@ -13441,7 +13574,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3d"
+                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3f"
                     }
                   ]
                 }
@@ -13450,8 +13583,8 @@
             "headers": {}
           }
         },
-        "summary": "searchIndex",
-        "description": "Index of the service",
+        "summary": "searchDedicatedEntrypoint",
+        "description": "Dedicated entrypoint of the search service",
         "operationId": "search_get_search",
         "security": [
           {
@@ -13511,7 +13644,7 @@
                   "$ref": "#/components/schemas/Search_enum@0x0e"
                 }
               ],
-              "default": "initial"
+              "default": "final"
             },
             "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
           },
@@ -13519,7 +13652,7 @@
             "name": "pdf",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -13539,7 +13672,7 @@
             "name": "file",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
@@ -13562,17 +13695,17 @@
             "schema": {
               "type": "number"
             },
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
           },
           {
             "name": "respondWith",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x10"
+                      "$ref": "#/components/schemas/Search_enum@0x11"
                     }
                   ]
                 },
@@ -13590,7 +13723,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                  "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                 }
               ]
             },
@@ -13602,7 +13735,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x12"
+                  "$ref": "#/components/schemas/Search_enum@0x13"
                 }
               ],
               "default": "all"
@@ -13615,7 +13748,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x13"
+                  "$ref": "#/components/schemas/Search_enum@0x14"
                 }
               ],
               "default": "link"
@@ -13628,7 +13761,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x14"
+                  "$ref": "#/components/schemas/Search_enum@0x15"
                 }
               ]
             },
@@ -13640,7 +13773,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x15"
+                  "$ref": "#/components/schemas/Search_enum@0x16"
                 }
               ],
               "default": "all"
@@ -13651,11 +13784,11 @@
             "name": "withLinksSummary",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -13718,11 +13851,11 @@
             "name": "noGfm",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -13781,11 +13914,11 @@
             "name": "withIframe",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                     }
                   ]
                 },
@@ -13821,10 +13954,32 @@
             "description": "Enable skipping SSL certificate verification. (violates security best practices)"
           },
           {
+            "name": "webBotAuth",
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_enum@0x17"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "name": "setCookies",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "description": "Can be any value - string, number, boolean, array or object.",
                   "nullable": true
@@ -13890,7 +14045,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2a"
+                  "$ref": "#/components/schemas/Search_enum@0x2c"
                 }
               ]
             },
@@ -13971,7 +14126,18 @@
             "name": "robotsTxt",
             "in": "query",
             "schema": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
             },
             "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
           },
@@ -13992,7 +14158,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x25"
+                  "$ref": "#/components/schemas/Search_enum@0x27"
                 }
               ]
             },
@@ -14002,11 +14168,11 @@
             "name": "markdownChunking",
             "in": "query",
             "schema": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_enum@0x26"
+                      "$ref": "#/components/schemas/Search_enum@0x28"
                     }
                   ]
                 },
@@ -14081,7 +14247,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x29"
+                  "$ref": "#/components/schemas/Search_enum@0x2b"
                 }
               ],
               "default": "web"
@@ -14112,7 +14278,7 @@
             "schema": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_enum@0x2b"
+                  "$ref": "#/components/schemas/Search_enum@0x2d"
                 }
               ]
             },
@@ -14530,7 +14696,7 @@
           },
           {
             "name": "X-Page",
-            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded.",
+            "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document.",
             "in": "header",
             "schema": {
               "type": "string"
@@ -14562,10 +14728,10 @@
                     "$ref": "#/components/schemas/Search_JinaEmbeddingsAuthDTO@0x0c"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x27"
+                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x29"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x28"
+                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x2a"
                   },
                   {
                     "type": "object",
@@ -14573,7 +14739,7 @@
                       "type": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x29"
+                            "$ref": "#/components/schemas/Search_enum@0x2b"
                           }
                         ],
                         "default": "web",
@@ -14590,7 +14756,7 @@
                       "engine": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2a"
+                            "$ref": "#/components/schemas/Search_enum@0x2c"
                           }
                         ],
                         "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -14598,7 +14764,7 @@
                       "provider": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2b"
+                            "$ref": "#/components/schemas/Search_enum@0x2d"
                           }
                         ],
                         "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -14617,7 +14783,7 @@
                       },
                       "page": {
                         "type": "number",
-                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                       },
                       "fallback": {
                         "type": "boolean",
@@ -14643,10 +14809,10 @@
                     "$ref": "#/components/schemas/Search_JinaEmbeddingsAuthDTO@0x0c"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x27"
+                    "$ref": "#/components/schemas/Search_CrawlerOptions@0x29"
                   },
                   {
-                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x28"
+                    "$ref": "#/components/schemas/Search_GoogleSearchExplicitOperatorsDto@0x2a"
                   },
                   {
                     "type": "object",
@@ -14654,7 +14820,7 @@
                       "type": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x29"
+                            "$ref": "#/components/schemas/Search_enum@0x2b"
                           }
                         ],
                         "default": "web",
@@ -14671,7 +14837,7 @@
                       "engine": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2a"
+                            "$ref": "#/components/schemas/Search_enum@0x2c"
                           }
                         ],
                         "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -14679,7 +14845,7 @@
                       "provider": {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x2b"
+                            "$ref": "#/components/schemas/Search_enum@0x2d"
                           }
                         ],
                         "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -14698,7 +14864,7 @@
                       },
                       "page": {
                         "type": "number",
-                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                        "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                       },
                       "fallback": {
                         "type": "boolean",
@@ -14747,11 +14913,11 @@
                         "$ref": "#/components/schemas/Search_enum@0x0e"
                       }
                     ],
-                    "default": "initial",
+                    "default": "final",
                     "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
                   },
                   "pdf": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
@@ -14767,7 +14933,7 @@
                     "description": "Base64 encoded PDF."
                   },
                   "file": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
@@ -14784,14 +14950,14 @@
                   },
                   "page": {
                     "type": "number",
-                    "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed; ignored when no file/PDF is uploaded."
+                    "description": "Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).\n\n1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.\n\nIgnored when the target is not a document."
                   },
                   "respondWith": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x10"
+                            "$ref": "#/components/schemas/Search_enum@0x11"
                           }
                         ]
                       },
@@ -14805,7 +14971,7 @@
                   "withGeneratedAlt": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                        "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                       }
                     ],
                     "description": "Enable automatic alt-text generating for images without an meaningful alt-text.\n\nNote: Does not work when `X-Respond-With` is specified"
@@ -14813,7 +14979,7 @@
                   "retainImages": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x12"
+                        "$ref": "#/components/schemas/Search_enum@0x13"
                       }
                     ],
                     "default": "all",
@@ -14822,7 +14988,7 @@
                   "retainMedia": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x13"
+                        "$ref": "#/components/schemas/Search_enum@0x14"
                       }
                     ],
                     "default": "link",
@@ -14831,7 +14997,7 @@
                   "preset": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x14"
+                        "$ref": "#/components/schemas/Search_enum@0x15"
                       }
                     ],
                     "description": "Apply a preset configuration for common scenarios.\n\nSupported presets:\n- reader: optimized for display to human users\n- index: optimized for semantic indexing\n- research: optimized for academic/research AI agents\n- agent: optimized for day-to-day AI agents\n- spider: optimized for recursive site crawling\n\nPreset values are applied only to options not explicitly set by the caller."
@@ -14839,18 +15005,18 @@
                   "retainLinks": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x15"
+                        "$ref": "#/components/schemas/Search_enum@0x16"
                       }
                     ],
                     "default": "all",
                     "description": "Link retention modes.\n\nSupported modes: \n- all: all links\n- none: no links\n- text: only link text\n- gpt-oss: gpt-oss link citation format `【{id}†.*】`"
                   },
                   "withLinksSummary": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -14893,11 +15059,11 @@
                     "description": "Temporarily detach elements with computed `display:none` before snapshotting, then restore them.\n\nRequires the browser engine and disables caching."
                   },
                   "noGfm": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -14932,11 +15098,11 @@
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
                   },
                   "withIframe": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                           }
                         ]
                       },
@@ -14962,8 +15128,26 @@
                     ],
                     "description": "Enable skipping SSL certificate verification. (violates security best practices)"
                   },
+                  "webBotAuth": {
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                          }
+                        ]
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_enum@0x17"
+                          }
+                        ]
+                      }
+                    ]
+                  },
                   "setCookies": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "description": "Can be any value - string, number, boolean, array or object.",
                         "nullable": true
@@ -15005,7 +15189,7 @@
                   "engine": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x2a"
+                        "$ref": "#/components/schemas/Search_enum@0x2c"
                       }
                     ],
                     "description": "Specify the engine to use for crawling.\n\nSupported: browser, direct, cf-browser-rendering"
@@ -15046,7 +15230,18 @@
                     "nullable": true
                   },
                   "robotsTxt": {
-                    "type": "string",
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
                     "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
                   },
                   "zeroDataRetention": {
@@ -15059,17 +15254,17 @@
                   "respondTiming": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x25"
+                        "$ref": "#/components/schemas/Search_enum@0x27"
                       }
                     ],
                     "description": "Explicitly specify the respond timing. One of the following:\n\n- html: directly return unrendered HTML\n- visible-content: return immediately when any content becomes available\n- mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s\n- resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s\n- media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s\n- network-idle: wait for full load of webpage, also known as networkidle0."
                   },
                   "markdownChunking": {
-                    "oneOf": [
+                    "anyOf": [
                       {
                         "allOf": [
                           {
-                            "$ref": "#/components/schemas/Search_enum@0x26"
+                            "$ref": "#/components/schemas/Search_enum@0x28"
                           }
                         ]
                       },
@@ -15111,7 +15306,7 @@
                   "type": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x29"
+                        "$ref": "#/components/schemas/Search_enum@0x2b"
                       }
                     ],
                     "default": "web",
@@ -15128,7 +15323,7 @@
                   "provider": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/Search_enum@0x2b"
+                        "$ref": "#/components/schemas/Search_enum@0x2d"
                       }
                     ],
                     "description": "Search engine to use: `google`, `bing` or `reader`."
@@ -15191,7 +15386,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x3e"
+                          "$ref": "#/components/schemas/Search_Array<FormattedPageDto@0x0b>@0x40"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -15214,7 +15409,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x34"
+                      "$ref": "#/components/schemas/Search_OutputServerEventStream@0x36"
                     }
                   ]
                 }
@@ -15229,7 +15424,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ParamValidationError@0x35"
+                      "$ref": "#/components/schemas/Search_ParamValidationError@0x37"
                     }
                   ]
                 }
@@ -15242,18 +15437,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
+                  "anyOf": [
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x36"
+                          "$ref": "#/components/schemas/Search_AuthenticationFailedError@0x38"
                         }
                       ]
                     },
                     {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x37"
+                          "$ref": "#/components/schemas/Search_AuthenticationRequiredError@0x39"
                         }
                       ]
                     }
@@ -15270,7 +15465,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x38"
+                      "$ref": "#/components/schemas/Search_InsufficientBalanceError@0x3a"
                     }
                   ]
                 }
@@ -15285,7 +15480,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x39"
+                      "$ref": "#/components/schemas/Search_AbuseAlleviationError@0x3b"
                     }
                   ]
                 }
@@ -15300,7 +15495,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3a"
+                      "$ref": "#/components/schemas/Search_AssertionFailureError@0x3c"
                     }
                   ]
                 }
@@ -15315,7 +15510,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3b"
+                      "$ref": "#/components/schemas/Search_RateLimitTriggeredError@0x3d"
                     }
                   ]
                 }
@@ -15330,7 +15525,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3c"
+                      "$ref": "#/components/schemas/Search_DownstreamServiceError@0x3e"
                     }
                   ]
                 }
@@ -15345,7 +15540,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3d"
+                      "$ref": "#/components/schemas/Search_ServiceBadAttemptError@0x3f"
                     }
                   ]
                 }
@@ -15473,8 +15668,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -15635,8 +15840,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -15762,8 +15977,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -15895,8 +16120,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16025,8 +16260,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16113,6 +16358,153 @@
         ]
       }
     },
+    "/v1/decisions": {
+      "post": {
+        "tags": [
+          "Decision Models"
+        ],
+        "summary": "Decisions",
+        "description": "Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.",
+        "operationId": "decisions_v1_decisions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: `INPUT_INVALID_LABELS`, `INPUT_LABEL_LIMIT_EXCEEDED`, `INPUT_MODEL_NOT_FOUND`, `INPUT_TOKEN_LIMIT_EXCEEDED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: `AUTH_INVALID_API_KEY`, `AUTH_INVALID_FORMAT`, `AUTH_MISSING_API_KEY`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found: `RESOURCE_NOT_FOUND`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: `CONFLICT_RESOURCE_BUSY`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request body failed schema validation. `errors` names each field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: `RATE_CONCURRENCY_LIMIT_EXCEEDED`, `RATE_IP_LIMIT_EXCEEDED`, `RATE_REQUEST_LIMIT_EXCEEDED`, `RATE_TOKEN_LIMIT_EXCEEDED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: `INTERNAL_ERROR`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: `SERVICE_UNAVAILABLE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout: `SERVICE_TIMEOUT`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/v1/batch/embeddings": {
       "post": {
         "tags": [
@@ -16162,8 +16554,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16305,8 +16707,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16441,8 +16853,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16584,8 +17006,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16720,8 +17152,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -16856,8 +17298,18 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required: `AUTHZ_CREDIT_LIMIT_REACHED`, `AUTHZ_INSUFFICIENT_BALANCE`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Forbidden: `AUTHZ_INSUFFICIENT_BALANCE`, `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
+            "description": "Forbidden: `AUTHZ_RESOURCE_LIMIT_EXCEEDED`",
             "content": {
               "application/json": {
                 "schema": {
@@ -19306,7 +19758,7 @@
       "Search_JinaEmbeddingsAuthDTO@0x0c": {
         "title": "JinaEmbeddingsAuthDTO"
       },
-      "Search_CrawlerOptions@0x27": {
+      "Search_CrawlerOptions@0x29": {
         "title": "CrawlerOptions",
         "type": "object",
         "properties": {
@@ -19336,11 +19788,11 @@
                 "$ref": "#/components/schemas/Search_enum@0x0e"
               }
             ],
-            "default": "initial",
+            "default": "final",
             "description": "Select base modes of relative URLs.\n\nSupported: initial, final"
           },
           "pdf": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
@@ -19356,7 +19808,7 @@
             "description": "Base64 encoded PDF."
           },
           "file": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
@@ -19372,16 +19824,20 @@
             "description": "Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL."
           },
           "page": {
-            "type": "number",
-            "summary": "Steer which page to return for document files (1-indexed).",
-            "description": "Steer which page to return for document files (1-indexed).\n\n- Some validators will be applied on value(s): (v) =&gt; Number.isInteger(v) &amp;&amp; v &gt;= 1"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Search_PageSelection@0x10"
+              }
+            ],
+            "summary": "Steer which page(s) to return for document files. See PageSelection.",
+            "description": "Steer which page(s) to return for document files. See PageSelection."
           },
           "respondWith": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_enum@0x10"
+                    "$ref": "#/components/schemas/Search_enum@0x11"
                   }
                 ]
               },
@@ -19395,7 +19851,7 @@
           "withGeneratedAlt": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
               }
             ],
             "description": "Enable automatic alt-text generating for images without an meaningful alt-text.\n\nNote: Does not work when `X-Respond-With` is specified"
@@ -19403,7 +19859,7 @@
           "retainImages": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x12"
+                "$ref": "#/components/schemas/Search_enum@0x13"
               }
             ],
             "default": "all",
@@ -19412,7 +19868,7 @@
           "retainMedia": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x13"
+                "$ref": "#/components/schemas/Search_enum@0x14"
               }
             ],
             "default": "link",
@@ -19421,7 +19877,7 @@
           "preset": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x14"
+                "$ref": "#/components/schemas/Search_enum@0x15"
               }
             ],
             "description": "Apply a preset configuration for common scenarios.\n\nSupported presets:\n- reader: optimized for display to human users\n- index: optimized for semantic indexing\n- research: optimized for academic/research AI agents\n- agent: optimized for day-to-day AI agents\n- spider: optimized for recursive site crawling\n\nPreset values are applied only to options not explicitly set by the caller."
@@ -19429,18 +19885,18 @@
           "retainLinks": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x15"
+                "$ref": "#/components/schemas/Search_enum@0x16"
               }
             ],
             "default": "all",
             "description": "Link retention modes.\n\nSupported modes: \n- all: all links\n- none: no links\n- text: only link text\n- gpt-oss: gpt-oss link citation format `【{id}†.*】`"
           },
           "withLinksSummary": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                   }
                 ]
               },
@@ -19483,11 +19939,11 @@
             "description": "Temporarily detach elements with computed `display:none` before snapshotting, then restore them.\n\nRequires the browser engine and disables caching."
           },
           "noGfm": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                   }
                 ]
               },
@@ -19531,11 +19987,11 @@
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
           },
           "withIframe": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x11"
+                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
                   }
                 ]
               },
@@ -19561,10 +20017,28 @@
             ],
             "description": "Enable skipping SSL certificate verification. (violates security best practices)"
           },
+          "webBotAuth": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                  }
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Search_enum@0x17"
+                  }
+                ]
+              }
+            ]
+          },
           "setCookies": {
             "type": "array",
             "items": {
-              "oneOf": [
+              "anyOf": [
                 {
                   "description": "Can be any value - string, number, boolean, array or object.",
                   "nullable": true
@@ -19579,7 +20053,7 @@
           "storageState": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_StorageState@0x1a"
+                "$ref": "#/components/schemas/Search_StorageState@0x1c"
               }
             ]
           },
@@ -19612,11 +20086,11 @@
             "description": "Override User-Agent.\n\nSeveral special values: \n- browser: use the internal browser UA\n- auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA\n- inherit / pass-through: use the User-Agent from the request context if applicable\n- bot: Use a pre-defined bot User-Agent from this service\n- diversify: Use a diversified browser User-Agent\n\nOr specify your own user agent string.\n\nNote: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.\n\nDefault: browser"
           },
           "engine": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_enum@0x1b"
+                    "$ref": "#/components/schemas/Search_enum@0x1d"
                   }
                 ]
               },
@@ -19663,7 +20137,7 @@
           "viewport": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_Viewport@0x1c"
+                "$ref": "#/components/schemas/Search_Viewport@0x1e"
               }
             ]
           },
@@ -19675,7 +20149,18 @@
             "nullable": true
           },
           "robotsTxt": {
-            "type": "string",
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Search_PseudoBoolean@0x12"
+                  }
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ],
             "description": "Load and conform to the respective robot.txt on the target origin.\n\nOptionally specify a bot UA to check against."
           },
           "zeroDataRetention": {
@@ -19688,31 +20173,31 @@
           "markdown": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_TurnDownTweakableOptions@0x23"
+                "$ref": "#/components/schemas/Search_TurnDownTweakableOptions@0x25"
               }
             ]
           },
           "ocr": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_OCRPreferences@0x24"
+                "$ref": "#/components/schemas/Search_OCRPreferences@0x26"
               }
             ]
           },
           "respondTiming": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x25"
+                "$ref": "#/components/schemas/Search_enum@0x27"
               }
             ],
             "description": "Explicitly specify the respond timing. One of the following:\n\n- html: directly return unrendered HTML\n- visible-content: return immediately when any content becomes available\n- mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s\n- resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s\n- media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s\n- network-idle: wait for full load of webpage, also known as networkidle0."
           },
           "markdownChunking": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_enum@0x26"
+                    "$ref": "#/components/schemas/Search_enum@0x28"
                   }
                 ]
               },
@@ -19773,7 +20258,42 @@
         "type": "string",
         "format": "binary"
       },
-      "Search_enum@0x10": {
+      "Search_PageSelection@0x10": {
+        "title": "PageSelection",
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "string",
+            "format": "page-selection"
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "string",
+                  "format": "page-selection"
+                }
+              ]
+            }
+          }
+        ],
+        "description": "Selection of document pages (1-indexed, 0 is the same as 1).\n\nAccepts a page number, a list and/or ranges like `1,3,5-7`.\n\nAt most 35 pages can be selected.",
+        "examples": [
+          3,
+          "0",
+          "1,3,5",
+          "1-3,4-6"
+        ]
+      },
+      "Search_enum@0x11": {
         "type": "string",
         "enum": [
           "content",
@@ -19794,7 +20314,7 @@
         ],
         "description": "Enum<\"content\" | \"markdown\" | \"html\" | \"text\" | \"pageshot\" | \"screenshot\" | \"vlm\" | \"readerlm-v2\" | \"frontmatter\" | \"readability\" | \"...>"
       },
-      "Search_PseudoBoolean@0x11": {
+      "Search_PseudoBoolean@0x12": {
         "title": "PseudoBoolean",
         "anyOf": [
           {
@@ -19832,7 +20352,7 @@
           "disabled"
         ]
       },
-      "Search_enum@0x12": {
+      "Search_enum@0x13": {
         "type": "string",
         "enum": [
           "none",
@@ -19843,7 +20363,7 @@
         ],
         "description": "Enum<\"none\" | \"all\" | \"alt\" | \"all_p\" | \"alt_p\">"
       },
-      "Search_enum@0x13": {
+      "Search_enum@0x14": {
         "type": "string",
         "enum": [
           "none",
@@ -19854,7 +20374,7 @@
         ],
         "description": "Enum<\"none\" | \"text\" | \"link\" | \"image\" | \"html\">"
       },
-      "Search_enum@0x14": {
+      "Search_enum@0x15": {
         "type": "string",
         "enum": [
           "reader",
@@ -19871,7 +20391,7 @@
         ],
         "description": "Enum<\"reader\" | \"index\" | \"research\" | \"agent\" | \"spider\" | \"ocr\" | \"ocr+\" | \"ocr++\" | \"pdf\" | \"pdf+\" | \"pdf++\">"
       },
-      "Search_enum@0x15": {
+      "Search_enum@0x16": {
         "type": "string",
         "enum": [
           "none",
@@ -19881,7 +20401,15 @@
         ],
         "description": "Enum<\"none\" | \"all\" | \"text\" | \"gpt-oss\">"
       },
-      "Search_StorageState@0x1a": {
+      "Search_enum@0x17": {
+        "type": "string",
+        "enum": [
+          "authority",
+          "target-uri"
+        ],
+        "description": "Enum<\"authority\" | \"target-uri\">"
+      },
+      "Search_StorageState@0x1c": {
         "title": "StorageState",
         "type": "object",
         "properties": {
@@ -19890,7 +20418,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_Cookie@0x17"
+                  "$ref": "#/components/schemas/Search_Cookie@0x19"
                 }
               ]
             },
@@ -19901,7 +20429,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_LocalStorageOrigin@0x19"
+                  "$ref": "#/components/schemas/Search_LocalStorageOrigin@0x1b"
                 }
               ]
             },
@@ -19909,7 +20437,7 @@
           }
         }
       },
-      "Search_Cookie@0x17": {
+      "Search_Cookie@0x19": {
         "title": "Cookie",
         "type": "object",
         "properties": {
@@ -19939,11 +20467,11 @@
             "type": "boolean"
           },
           "sameSite": {
-            "oneOf": [
+            "anyOf": [
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_enum@0x16"
+                    "$ref": "#/components/schemas/Search_enum@0x18"
                   }
                 ]
               },
@@ -19958,7 +20486,7 @@
           "value"
         ]
       },
-      "Search_enum@0x16": {
+      "Search_enum@0x18": {
         "type": "string",
         "enum": [
           "Strict",
@@ -19967,7 +20495,7 @@
         ],
         "description": "Enum<\"Strict\" | \"Lax\" | \"None\">"
       },
-      "Search_LocalStorageOrigin@0x19": {
+      "Search_LocalStorageOrigin@0x1b": {
         "title": "LocalStorageOrigin",
         "type": "object",
         "properties": {
@@ -19980,7 +20508,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Search_LocalStorageItem@0x18"
+                  "$ref": "#/components/schemas/Search_LocalStorageItem@0x1a"
                 }
               ]
             },
@@ -19991,7 +20519,7 @@
           "origin"
         ]
       },
-      "Search_LocalStorageItem@0x18": {
+      "Search_LocalStorageItem@0x1a": {
         "title": "LocalStorageItem",
         "type": "object",
         "properties": {
@@ -20009,7 +20537,7 @@
           "value"
         ]
       },
-      "Search_enum@0x1b": {
+      "Search_enum@0x1d": {
         "type": "string",
         "enum": [
           "auto",
@@ -20019,7 +20547,7 @@
         ],
         "description": "Enum<\"auto\" | \"browser\" | \"curl\" | \"cf-browser-rendering\">"
       },
-      "Search_Viewport@0x1c": {
+      "Search_Viewport@0x1e": {
         "title": "Viewport",
         "type": "object",
         "properties": {
@@ -20045,14 +20573,14 @@
           }
         }
       },
-      "Search_TurnDownTweakableOptions@0x23": {
+      "Search_TurnDownTweakableOptions@0x25": {
         "title": "TurnDownTweakableOptions",
         "type": "object",
         "properties": {
           "headingStyle": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x1d"
+                "$ref": "#/components/schemas/Search_enum@0x1f"
               }
             ],
             "summary": "Turndown options > headingStyle",
@@ -20066,7 +20594,7 @@
           "bulletListMarker": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x1e"
+                "$ref": "#/components/schemas/Search_enum@0x20"
               }
             ],
             "summary": "Turndown options > bulletListMarker",
@@ -20075,7 +20603,7 @@
           "emDelimiter": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x1f"
+                "$ref": "#/components/schemas/Search_enum@0x21"
               }
             ],
             "summary": "Turndown options > emDelimiter",
@@ -20084,7 +20612,7 @@
           "strongDelimiter": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x20"
+                "$ref": "#/components/schemas/Search_enum@0x22"
               }
             ],
             "summary": "Turndown options > strongDelimiter",
@@ -20093,7 +20621,7 @@
           "linkStyle": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x21"
+                "$ref": "#/components/schemas/Search_enum@0x23"
               }
             ],
             "summary": "Turndown options > linkStyle",
@@ -20102,7 +20630,7 @@
           "linkReferenceStyle": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_enum@0x22"
+                "$ref": "#/components/schemas/Search_enum@0x24"
               }
             ],
             "summary": "Turndown options > linkReferenceStyle",
@@ -20110,7 +20638,7 @@
           }
         }
       },
-      "Search_enum@0x1d": {
+      "Search_enum@0x1f": {
         "type": "string",
         "enum": [
           "setext",
@@ -20118,7 +20646,7 @@
         ],
         "description": "Enum<\"setext\" | \"atx\">"
       },
-      "Search_enum@0x1e": {
+      "Search_enum@0x20": {
         "type": "string",
         "enum": [
           "-",
@@ -20127,7 +20655,7 @@
         ],
         "description": "Enum<\"-\" | \"+\" | \"*\">"
       },
-      "Search_enum@0x1f": {
+      "Search_enum@0x21": {
         "type": "string",
         "enum": [
           "_",
@@ -20135,7 +20663,7 @@
         ],
         "description": "Enum<\"_\" | \"*\">"
       },
-      "Search_enum@0x20": {
+      "Search_enum@0x22": {
         "type": "string",
         "enum": [
           "__",
@@ -20143,7 +20671,7 @@
         ],
         "description": "Enum<\"__\" | \"**\">"
       },
-      "Search_enum@0x21": {
+      "Search_enum@0x23": {
         "type": "string",
         "enum": [
           "inlined",
@@ -20152,7 +20680,7 @@
         ],
         "description": "Enum<\"inlined\" | \"referenced\" | \"discarded\">"
       },
-      "Search_enum@0x22": {
+      "Search_enum@0x24": {
         "type": "string",
         "enum": [
           "full",
@@ -20162,7 +20690,7 @@
         ],
         "description": "Enum<\"full\" | \"collapsed\" | \"shortcut\" | \"discarded\">"
       },
-      "Search_OCRPreferences@0x24": {
+      "Search_OCRPreferences@0x26": {
         "title": "OCRPreferences",
         "type": "object",
         "properties": {
@@ -20195,7 +20723,7 @@
           }
         }
       },
-      "Search_enum@0x25": {
+      "Search_enum@0x27": {
         "type": "string",
         "enum": [
           "html",
@@ -20207,7 +20735,7 @@
         ],
         "description": "Enum<\"html\" | \"visible-content\" | \"mutation-idle\" | \"resource-idle\" | \"media-idle\" | \"network-idle\">"
       },
-      "Search_enum@0x26": {
+      "Search_enum@0x28": {
         "type": "string",
         "enum": [
           "true",
@@ -20225,7 +20753,7 @@
         ],
         "description": "Enum<\"true\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"structured\" | \"s1\" | \"s2\" | \"s3\" | \"s4\" | \"s5\">"
       },
-      "Search_GoogleSearchExplicitOperatorsDto@0x28": {
+      "Search_GoogleSearchExplicitOperatorsDto@0x2a": {
         "title": "GoogleSearchExplicitOperatorsDto",
         "type": "object",
         "properties": {
@@ -20271,7 +20799,7 @@
           }
         }
       },
-      "Search_enum@0x29": {
+      "Search_enum@0x2b": {
         "type": "string",
         "enum": [
           "web",
@@ -20280,7 +20808,7 @@
         ],
         "description": "Enum<\"web\" | \"images\" | \"news\">"
       },
-      "Search_enum@0x2a": {
+      "Search_enum@0x2c": {
         "type": "string",
         "enum": [
           "google",
@@ -20289,7 +20817,7 @@
         ],
         "description": "Enum<\"google\" | \"bing\" | \"reader\">"
       },
-      "Search_enum@0x2b": {
+      "Search_enum@0x2d": {
         "type": "string",
         "enum": [
           "google",
@@ -20298,7 +20826,7 @@
         ],
         "description": "Enum<\"google\" | \"bing\" | \"reader\">"
       },
-      "Search_Array<FormattedPageDto@0x0b>@0x33": {
+      "Search_Array<FormattedPageDto@0x0b>@0x35": {
         "title": "Array<FormattedPageDto@0x0b>",
         "type": "array",
         "items": {
@@ -20323,13 +20851,16 @@
             "type": "string",
             "description": "The URL to read. Not needed when the URL is already in the path (`https://r.jina.ai/<url>`)."
           },
+          "finalUrl": {
+            "type": "string"
+          },
           "content": {
             "type": "string"
           },
           "chunks": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Search_Array<string>@0x2c"
+                "$ref": "#/components/schemas/Search_Array<string>@0x2e"
               }
             ]
           },
@@ -20353,29 +20884,7 @@
             "type": "number"
           },
           "links": {
-            "oneOf": [
-              {
-                "description": "Can be any value - string, number, boolean, array or object.",
-                "nullable": true
-              },
-              {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Search_Record<string|symbol, string>@0x2d"
-                  }
-                ]
-              },
-              {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/Search_Array<string>@0x2e"
-                  }
-                ]
-              }
-            ]
-          },
-          "images": {
-            "oneOf": [
+            "anyOf": [
               {
                 "description": "Can be any value - string, number, boolean, array or object.",
                 "nullable": true
@@ -20396,11 +20905,8 @@
               }
             ]
           },
-          "warning": {
-            "type": "string"
-          },
-          "metadata": {
-            "oneOf": [
+          "images": {
+            "anyOf": [
               {
                 "description": "Can be any value - string, number, boolean, array or object.",
                 "nullable": true
@@ -20411,11 +20917,21 @@
                     "$ref": "#/components/schemas/Search_Record<string|symbol, string>@0x31"
                   }
                 ]
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Search_Array<string>@0x32"
+                  }
+                ]
               }
             ]
           },
-          "external": {
-            "oneOf": [
+          "warning": {
+            "type": "string"
+          },
+          "metadata": {
+            "anyOf": [
               {
                 "description": "Can be any value - string, number, boolean, array or object.",
                 "nullable": true
@@ -20423,7 +20939,22 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Search_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x32"
+                    "$ref": "#/components/schemas/Search_Record<string|symbol, string>@0x33"
+                  }
+                ]
+              }
+            ]
+          },
+          "external": {
+            "anyOf": [
+              {
+                "description": "Can be any value - string, number, boolean, array or object.",
+                "nullable": true
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Search_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x34"
                   }
                 ]
               }
@@ -20443,21 +20974,6 @@
         "required": [
           "url"
         ]
-      },
-      "Search_Array<string>@0x2c": {
-        "title": "Array<string>",
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "Search_Record<string|symbol, string>@0x2d": {
-        "title": "Record<string|symbol, string>",
-        "type": "object",
-        "properties": {},
-        "additionalProperties": {
-          "type": "string"
-        }
       },
       "Search_Array<string>@0x2e": {
         "title": "Array<string>",
@@ -20489,12 +21005,27 @@
           "type": "string"
         }
       },
-      "Search_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x32": {
+      "Search_Array<string>@0x32": {
+        "title": "Array<string>",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "Search_Record<string|symbol, string>@0x33": {
+        "title": "Record<string|symbol, string>",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "Search_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x34": {
         "title": "Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>",
         "type": "object",
         "properties": {},
         "additionalProperties": {
-          "oneOf": [
+          "anyOf": [
             {
               "allOf": [
                 {
@@ -20514,7 +21045,7 @@
         "type": "object",
         "properties": {},
         "additionalProperties": {
-          "oneOf": [
+          "anyOf": [
             {
               "allOf": [
                 {
@@ -20534,7 +21065,7 @@
         "type": "object",
         "properties": {},
         "additionalProperties": {
-          "oneOf": [
+          "anyOf": [
             {
               "type": "string"
             },
@@ -20545,12 +21076,12 @@
           ]
         }
       },
-      "Search_OutputServerEventStream@0x34": {
+      "Search_OutputServerEventStream@0x36": {
         "type": "string",
         "format": "binary",
         "description": "Binary data (stream)"
       },
-      "Search_ParamValidationError@0x35": {
+      "Search_ParamValidationError@0x37": {
         "title": "ParamValidationError",
         "type": "object",
         "properties": {
@@ -20584,7 +21115,7 @@
           "message"
         ]
       },
-      "Search_AuthenticationFailedError@0x36": {
+      "Search_AuthenticationFailedError@0x38": {
         "title": "AuthenticationFailedError",
         "type": "object",
         "properties": {
@@ -20618,7 +21149,7 @@
           "message"
         ]
       },
-      "Search_AuthenticationRequiredError@0x37": {
+      "Search_AuthenticationRequiredError@0x39": {
         "title": "AuthenticationRequiredError",
         "type": "object",
         "properties": {
@@ -20652,7 +21183,7 @@
           "message"
         ]
       },
-      "Search_InsufficientBalanceError@0x38": {
+      "Search_InsufficientBalanceError@0x3a": {
         "title": "InsufficientBalanceError",
         "type": "object",
         "properties": {
@@ -20686,7 +21217,7 @@
           "message"
         ]
       },
-      "Search_AbuseAlleviationError@0x39": {
+      "Search_AbuseAlleviationError@0x3b": {
         "title": "AbuseAlleviationError",
         "type": "object",
         "properties": {
@@ -20720,7 +21251,7 @@
           "message"
         ]
       },
-      "Search_AssertionFailureError@0x3a": {
+      "Search_AssertionFailureError@0x3c": {
         "title": "AssertionFailureError",
         "type": "object",
         "properties": {
@@ -20754,7 +21285,7 @@
           "message"
         ]
       },
-      "Search_RateLimitTriggeredError@0x3b": {
+      "Search_RateLimitTriggeredError@0x3d": {
         "title": "RateLimitTriggeredError",
         "type": "object",
         "properties": {
@@ -20799,7 +21330,7 @@
           "message"
         ]
       },
-      "Search_DownstreamServiceError@0x3c": {
+      "Search_DownstreamServiceError@0x3e": {
         "title": "DownstreamServiceError",
         "type": "object",
         "properties": {
@@ -20833,7 +21364,7 @@
           "message"
         ]
       },
-      "Search_ServiceBadAttemptError@0x3d": {
+      "Search_ServiceBadAttemptError@0x3f": {
         "title": "ServiceBadAttemptError",
         "type": "object",
         "properties": {
@@ -20867,7 +21398,18 @@
           "message"
         ]
       },
-      "Search_Array<FormattedPageDto@0x0b>@0x3e": {
+      "Search_Array<FormattedPageDto@0x0b>@0x40": {
+        "title": "Array<FormattedPageDto@0x0b>",
+        "type": "array",
+        "items": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Search_FormattedPageDto@0x0b"
+            }
+          ]
+        }
+      },
+      "Search_Array<FormattedPageDto@0x0b>@0x41": {
         "title": "Array<FormattedPageDto@0x0b>",
         "type": "array",
         "items": {
@@ -21440,6 +21982,97 @@
           "role"
         ],
         "title": "ChatMessage"
+      },
+      "ChoiceAnswer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "choice",
+            "title": "Type",
+            "default": "choice"
+          },
+          "choice": {
+            "type": "string",
+            "title": "Choice"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "choice",
+          "confidence",
+          "probabilities"
+        ],
+        "title": "ChoiceAnswer"
+      },
+      "ChoiceQuestion": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "choice",
+            "title": "Type"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instructions"
+          },
+          "criteria": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "maxProperties": 255,
+            "minProperties": 2,
+            "title": "Criteria"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "criteria"
+        ],
+        "title": "ChoiceQuestion",
+        "description": "Pick one option. Each key is an option, each value its description; a null description is the key itself."
       },
       "ClipV1Request": {
         "properties": {
@@ -22187,6 +22820,134 @@
           "input_type": "query",
           "model": "jina-colbert-v2"
         }
+      },
+      "DecisionRequest": {
+        "properties": {
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              }
+            ],
+            "title": "State"
+          },
+          "model": {
+            "type": "string",
+            "const": "jina-decision-v1",
+            "title": "Model",
+            "description": "The model to use."
+          },
+          "questions": {
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ChoiceQuestion"
+                },
+                {
+                  "$ref": "#/components/schemas/NoulQuestion"
+                },
+                {
+                  "$ref": "#/components/schemas/ScoreQuestion"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "choice": "#/components/schemas/ChoiceQuestion",
+                  "noul": "#/components/schemas/NoulQuestion",
+                  "score": "#/components/schemas/ScoreQuestion"
+                }
+              }
+            },
+            "type": "object",
+            "maxProperties": 128,
+            "minProperties": 1,
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "model",
+          "questions"
+        ],
+        "title": "DecisionRequest"
+      },
+      "DecisionResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/DecisionUsage"
+          },
+          "answers": {
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ChoiceAnswer"
+                },
+                {
+                  "$ref": "#/components/schemas/NoulAnswer"
+                },
+                {
+                  "$ref": "#/components/schemas/ScoreAnswer"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "choice": "#/components/schemas/ChoiceAnswer",
+                  "noul": "#/components/schemas/NoulAnswer",
+                  "score": "#/components/schemas/ScoreAnswer"
+                }
+              }
+            },
+            "type": "object",
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "usage",
+          "answers"
+        ],
+        "title": "DecisionResponse"
+      },
+      "DecisionUsage": {
+        "properties": {
+          "input_tokens": {
+            "type": "integer",
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens",
+            "description": "`input_tokens` plus `output_tokens`. Only `input_tokens` is billed.",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "input_tokens",
+          "output_tokens",
+          "total_tokens"
+        ],
+        "title": "DecisionUsage"
       },
       "ELSERV2EmbeddingUsage": {
         "properties": {
@@ -23470,6 +24231,114 @@
         "title": "MultiEmbeddingData",
         "description": "Multi-vector embedding result (one vector per token)."
       },
+      "NoulAnswer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "noul",
+            "title": "Type",
+            "default": "noul"
+          },
+          "noul": {
+            "type": "number",
+            "title": "Noul"
+          }
+        },
+        "type": "object",
+        "required": [
+          "noul"
+        ],
+        "title": "NoulAnswer"
+      },
+      "NoulCriteria": {
+        "properties": {
+          "true": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "True"
+          },
+          "false": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "False"
+          }
+        },
+        "type": "object",
+        "title": "NoulCriteria",
+        "description": "What each side means. A side left out keeps its plain yes or no meaning."
+      },
+      "NoulQuestion": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "noul",
+            "title": "Type"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instructions"
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NoulCriteria"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "NoulQuestion",
+        "description": "A yes-or-no question. The answer is the probability of yes."
+      },
       "OpenAIError": {
         "properties": {
           "message": {
@@ -23902,6 +24771,115 @@
         ],
         "title": "ResponseFormatText"
       },
+      "ScoreAnswer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "score",
+            "title": "Type",
+            "default": "score"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "legend": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Legend"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "confidence",
+          "legend",
+          "probabilities"
+        ],
+        "title": "ScoreAnswer",
+        "description": "`score` is the expected level; `legend` and `probabilities` are keyed by level."
+      },
+      "ScoreQuestion": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "score",
+            "title": "Type"
+          },
+          "instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instructions"
+          },
+          "criteria": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 2,
+            "title": "Criteria"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "criteria"
+        ],
+        "title": "ScoreQuestion",
+        "description": "Place the state on an ordered scale, lowest level first."
+      },
       "SingleEmbeddingData": {
         "properties": {
           "object": {
@@ -24120,6 +25098,10 @@
       "description": "Document transcription over the OpenAI chat completions schema. Point any OpenAI-compatible client at the server URL above with `/v1` appended, set `model`, and send a page image; the response is the page as text or markdown, tables and layout preserved.\n\n`stream: true` returns server-sent events. `response_format` with a `json_schema` constrains the output to that schema instead of prose. Parameters outside the supported set are accepted and ignored rather than rejected, so an SDK-generated payload always works."
     },
     {
+      "name": "Decision Models",
+      "description": "Ask named questions about one state and get a probability for every option. A question is a `choice` among named options, a `noul` (a yes/no question), or a `score` against criteria; one request can ask many, and the answers come back under the same names.\n\nThe request and response follow the System One schema, and the same endpoint also answers at `POST /v1/systemone`, the path typesafe-sdk calls: an SDK client works by pointing its base URL here and setting `model` to `jina-decision-v1`. Only `usage.input_tokens` is billed, counting the state once per request plus each question's own text; output tokens are free."
+    },
+    {
       "name": "Batch Embeddings",
       "description": "Asynchronous embedding for large workloads: up to 50,000 inputs from a GCS file URL, or 10,000 inline.\n\nSubmit with `POST /v1/batch/embeddings`, poll `GET /v1/batch/{batch_id}` until the status is `completed`, then fetch `GET /v1/batch/{batch_id}/output`. Input is OpenAI-compatible JSONL with `custom_id` and `body.input`. Output files expire after 24 hours, and a webhook can be called on completion."
     }
@@ -24143,6 +25125,7 @@
         "Model List",
         "Search Foundation Models",
         "Generative Models",
+        "Decision Models",
         "Batch Embeddings"
       ]
     }

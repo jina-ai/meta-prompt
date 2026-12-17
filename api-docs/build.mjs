@@ -239,8 +239,38 @@ function merge(loaded) {
   out.tags = [];
   for (const k of order) {
     for (const [p, item] of Object.entries(parts[k].paths)) {
-      if (out.paths[p]) throw new Error(`path ${p} from ${k} already exists`);
-      out.paths[p] = item;
+      const existing = out.paths[p];
+      if (!existing) {
+        out.paths[p] = item;
+        continue;
+      }
+      // Two hosts can serve the same path (Reader and Search both have a root index page).
+      // Keep one path item, per-operation servers when the hosts differ, and let a visible
+      // operation win over a hidden twin on the same method.
+      const sameServers = JSON.stringify(existing.servers) === JSON.stringify(item.servers);
+      for (const m of METHODS) {
+        const a = existing[m];
+        const b = item[m];
+        if (!b) continue;
+        if (!a) {
+          existing[m] = b;
+          continue;
+        }
+        const ah = !!a['x-scalar-ignore'];
+        const bh = !!b['x-scalar-ignore'];
+        if (!ah && !bh) throw new Error(`path ${p} ${m.toUpperCase()} from ${k} already exists`);
+        if (ah && !bh) existing[m] = b;
+      }
+      if (!sameServers) {
+        const existingServers = existing.servers || out.servers;
+        const incomingServers = item.servers || out.servers;
+        for (const m of METHODS) {
+          const op = existing[m];
+          if (!op || op.servers) continue;
+          op.servers = op === item[m] ? incomingServers : existingServers;
+        }
+        delete existing.servers;
+      }
     }
     for (const [name, schema] of Object.entries(parts[k].schemas)) {
       if (out.components.schemas[name]) throw new Error(`schema ${name} from ${k} already exists`);
@@ -273,10 +303,10 @@ function coverage(spec) {
   let missing = 0;
   let total = 0;
   for (const [p, item] of Object.entries(spec.paths)) {
-    const host = ((item.servers && item.servers[0].url) || spec.servers[0].url).replace(/^https:\/\//, '').replace(/\/$/, '');
     for (const m of METHODS) {
       const op = item[m];
       if (!op || op['x-scalar-ignore']) continue;
+      const host = ((op.servers && op.servers[0].url) || (item.servers && item.servers[0].url) || spec.servers[0].url).replace(/^https:\/\//, '').replace(/\/$/, '');
       const gaps = [];
       for (const param of [...(item.parameters || []), ...(op.parameters || [])].map(resolve)) {
         total++;
@@ -468,10 +498,10 @@ function renderMarkdown(spec) {
       lines.push(`### ${tagName}`, '');
       if (tag && tag.description) lines.push(absolute(tag.description.trim()).replace(/^#+ /gm, '**'), '');
       for (const [p, item] of Object.entries(spec.paths)) {
-        const server = ((item.servers && item.servers[0].url) || spec.servers[0].url).replace(/\/$/, '');
         for (const m of METHODS) {
           const op = item[m];
           if (!op || op['x-scalar-ignore'] || !(op.tags || []).includes(tagName)) continue;
+          const server = ((op.servers && op.servers[0].url) || (item.servers && item.servers[0].url) || spec.servers[0].url).replace(/\/$/, '');
           renderOp(m.toUpperCase(), server + p, op, item.parameters);
         }
       }

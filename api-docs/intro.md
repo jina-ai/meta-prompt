@@ -7,6 +7,7 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Embed text, images, audio, video or PDFs | [POST /v1/embeddings](#tag/search-foundation-models/POST/v1/embeddings) |
 | Rerank candidates against a query | [POST /v1/rerank](#tag/search-foundation-models/POST/v1/rerank) |
 | Transcribe a document image (OCR) | [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |
+| Answer a choice, yes/no or score question with jina-decision-v1 | [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](#tag/model-list/GET/v1/models) |
 

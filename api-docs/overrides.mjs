@@ -51,6 +51,8 @@ export default {
     },
     'search POST /{q}': { hidden: true },
     'search GET /search': { hidden: true },
+    'search GET /': { hidden: true },
+    'search POST /': { hidden: true },
   },
 
   parameters: {
