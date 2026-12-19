@@ -14,11 +14,11 @@
   "x-provider": "jina-ai",
   "x-content-version": "1.0",
   
-  "x-api-endpoints": "embeddings,batch-embeddings,reranker,reader,search,decisions",
-  "x-api-base-urls": "api.jina.ai/v1,r.jina.ai,s.jina.ai",
+  "x-api-endpoints": "embeddings,batch-embeddings,reranker,reader,search,decisions,mcp",
+  "x-api-base-urls": "api.jina.ai/v1,r.jina.ai,s.jina.ai,mcp.jina.ai/v1",
   
   "x-supported-features": "semantic-search,rag,fact-verification,webscraping,classification,content-processing,multilingual,multimodal",
-  "x-primary-models": "jina-embeddings-v5-text-small,jina-embeddings-v5-text-nano,jina-reranker-v3.5,jina-decision-v1",
+  "x-primary-models": "jina-embeddings-v5.1-omni-small,jina-embeddings-v5.1-omni-nano,jina-embeddings-v5-text-small,jina-embeddings-v5-text-nano,jina-reranker-v3.5,jina-decision-v1,jina-ocr-v1",
   
   "x-implementation-patterns": "basic-search,rag-pipeline,fact-checking,classification,content-processing",
   "x-key-principles": "simplicity,built-in-features,multilingual-support,scope-awareness",

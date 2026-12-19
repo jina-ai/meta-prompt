@@ -1,12 +1,110 @@
+const MCP_URL = 'https://mcp.jina.ai/v1';
+const DOCS_ORIGIN = 'https://docs.jina.ai';
+const RAW_BASE = 'https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main';
+
+const ROBOTS_TXT = `User-agent: *
+Allow: /
+
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+Sitemap: ${DOCS_ORIGIN}/sitemap.xml
+`;
+
+const SITEMAP_PATHS = ['/', '/api.md', '/openapi.json', '/llms.txt', '/llms-full.txt'];
+
+// RFC 9727 API catalog, served as application/linkset+json.
+const API_CATALOG = {
+  linkset: [
+    {
+      anchor: `${DOCS_ORIGIN}/`,
+      'service-desc': [
+        { href: `${DOCS_ORIGIN}/openapi.json`, type: 'application/openapi+json' },
+      ],
+      'service-doc': [
+        { href: `${DOCS_ORIGIN}/api.md`, type: 'text/markdown' },
+        { href: `${DOCS_ORIGIN}/`, type: 'text/html' },
+      ],
+      'service-meta': [
+        { href: `${DOCS_ORIGIN}/llms.txt`, type: 'text/plain' },
+        { href: 'https://jina.ai/llms.txt', type: 'text/plain' },
+      ],
+    },
+    {
+      anchor: MCP_URL,
+      'service-desc': [
+        { href: MCP_URL, type: 'application/json' },
+      ],
+    },
+  ],
+};
+
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': '*',
+};
+
+// Parse Accept into media-range entries with q-values and their original order.
+function parseAccept(header) {
+  return header
+    .split(',')
+    .map((part, index) => {
+      const [type, ...params] = part.trim().split(';');
+      let q = 1;
+      for (const param of params) {
+        const [key, value] = param.trim().split('=');
+        if (key && key.toLowerCase() === 'q') {
+          const parsed = Number.parseFloat(value);
+          q = Number.isFinite(parsed) ? parsed : 0;
+        }
+      }
+      return { type: type.trim().toLowerCase(), q, index };
+    })
+    .filter((entry) => entry.type);
+}
+
+// True when the request explicitly accepts text/markdown and prefers it over text/html.
+function prefersMarkdown(acceptHeader) {
+  const entries = parseAccept(acceptHeader);
+  const pick = (type) => entries
+    .filter((entry) => entry.type === type && entry.q > 0)
+    .sort((a, b) => b.q - a.q || a.index - b.index)[0];
+  const markdown = pick('text/markdown');
+  if (!markdown) return false;
+  const html = pick('text/html');
+  if (!html) return true;
+  if (markdown.q !== html.q) return markdown.q > html.q;
+  return markdown.index < html.index;
+}
+
+function notFound() {
+  return new Response('404 Not Found\n', {
+    status: 404,
+    headers: {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'no-store',
+      ...CORS_HEADERS,
+    },
+  });
+}
+
+function textResponse(body, contentType, extraHeaders = {}) {
+  return new Response(body, {
+    headers: {
+      'content-type': contentType,
+      ...CORS_HEADERS,
+      ...extraHeaders,
+    },
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, {
         headers: {
-          'Access-Control-Allow-Origin': '*',
-          'Access-Control-Allow-Methods': 'GET, OPTIONS',
-          'Access-Control-Allow-Headers': '*',
+          ...CORS_HEADERS,
           'Access-Control-Max-Age': '86400',
         }
       });
@@ -17,10 +115,12 @@ export default {
       const url = new URL(request.url);
       const referrer = request.headers.get('referer') || '';
       const acceptHeader = request.headers.get('accept') || '';
+      const acceptLower = acceptHeader.toLowerCase();
+      const path = url.pathname;
       const isJina = referrer.includes('jina.ai');
 
       // Check if client explicitly requests plain text
-      const wantsPlainText = acceptHeader.includes('text/plain');
+      const wantsPlainText = acceptLower.includes('text/plain');
 
       // Bot detection
       const isBot = 
@@ -48,22 +148,54 @@ export default {
         userAgent.includes('edge') ||
         userAgent.includes('firefox');
 
+      // Machine-readable discovery and SEO endpoints.
+      if (path === '/mcp' || path === '/mcp/') {
+        return Response.redirect(MCP_URL, 308);
+      }
+      if (path === '/robots.txt') {
+        return textResponse(ROBOTS_TXT, 'text/plain; charset=utf-8', {
+          'cache-control': 'public, max-age=3600',
+        });
+      }
+      if (path === '/sitemap.xml') {
+        const urls = SITEMAP_PATHS
+          .map((p) => `  <url><loc>${DOCS_ORIGIN}${p}</loc></url>`)
+          .join('\n');
+        const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+        return textResponse(sitemap, 'application/xml; charset=utf-8', {
+          'cache-control': 'public, max-age=3600',
+        });
+      }
+      if (path === '/.well-known/api-catalog') {
+        return textResponse(JSON.stringify(API_CATALOG, null, 2) + '\n', 'application/linkset+json; charset=utf-8', {
+          'cache-control': 'public, max-age=3600',
+        });
+      }
+      if (path.startsWith('/.well-known/')) {
+        return notFound();
+      }
+
       // API reference generated by api-docs/build.mjs (api.jina.ai + r.jina.ai + s.jina.ai merged).
       // /                    browsers and bots get the Scalar page (below); curl & co. still get the meta-prompt
       // /api.md              the reference as Markdown
       // /openapi.json        merged OpenAPI spec
+      // /llms.txt            the default meta-prompt as text/plain
+      // /llms-full.txt       the full API reference as Markdown
       // /api, /api/openapi.json  old addresses, redirected
-      // Every other path falls through to the meta-prompt logic below, unchanged.
+      // /v{n} and /v{n}.txt  a specific meta-prompt version
+      // Every other path returns 404.
       const apiDocsBase = (env && env.API_DOCS_BASE) || 'https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/api-docs';
       const moved = { '/api': '/', '/api/': '/', '/api/openapi.json': '/openapi.json' };
-      if (moved[url.pathname]) {
-        return Response.redirect(new URL(moved[url.pathname], url).toString(), 301);
+      if (moved[path]) {
+        return Response.redirect(new URL(moved[path], url).toString(), 301);
       }
       let apiDoc = null;
-      if (url.pathname === '/api.md') {
+      if (path === '/api.md') {
         apiDoc = ['api.md', 'text/markdown; charset=utf-8'];
-      } else if (url.pathname === '/openapi.json') {
+      } else if (path === '/openapi.json') {
         apiDoc = ['openapi.json', 'application/json; charset=utf-8'];
+      } else if (path === '/llms-full.txt') {
+        apiDoc = ['api.md', 'text/markdown; charset=utf-8'];
       }
       if (apiDoc) {
         const docResponse = await fetch(`${apiDocsBase}/${apiDoc[0]}`, { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -75,29 +207,31 @@ export default {
             'content-type': apiDoc[1],
             'cache-control': 'public, max-age=300',
             'vary': 'User-Agent, Accept',
-            'Access-Control-Allow-Origin': '*',
-            'Access-Control-Allow-Methods': 'GET, OPTIONS',
-            'Access-Control-Allow-Headers': '*',
+            ...CORS_HEADERS,
           }
         });
       }
 
-      // Determine version from path or get default
+      // Determine version from path or get default.
       let version;
-      const match = url.pathname.match(/^\/v(\d+)$/);
+      let explicitText = false;
+      const match = path.match(/^\/v(\d+)(\.txt)?$/);
       if (match) {
         version = `v${match[1]}`;
-      } else {
+        explicitText = Boolean(match[2]);
+      } else if (path === '/' || path === '/llms.txt') {
         // Fetch default version from GitHub
-        const defaultVersionResponse = await fetch('https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/default');
+        const defaultVersionResponse = await fetch(`${RAW_BASE}/default`);
         if (!defaultVersionResponse.ok) {
           throw new Error('Failed to fetch default version');
         }
         version = (await defaultVersionResponse.text()).trim();
+      } else {
+        return notFound();
       }
 
       // Fetch headers configuration
-      const headersResponse = await fetch('https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/headers.json');
+      const headersResponse = await fetch(`${RAW_BASE}/headers.json`);
       if (!headersResponse.ok) {
         throw new Error('Failed to fetch headers configuration');
       }
@@ -105,7 +239,10 @@ export default {
       const staticHeaders = JSON.parse(headersText);
 
       // Fetch the meta prompt content
-      const metaPromptResponse = await fetch(`https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/${version}.txt`);
+      const metaPromptResponse = await fetch(`${RAW_BASE}/${version}.txt`);
+      if (metaPromptResponse.status === 404) {
+        return notFound();
+      }
       if (!metaPromptResponse.ok) {
         throw new Error(`Failed to fetch meta prompt for version ${version}`);
       }
@@ -114,17 +251,39 @@ export default {
       // Combine and deduplicate headers
       const commonHeaders = {
         ...staticHeaders,
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, OPTIONS',
-        'Access-Control-Allow-Headers': '*',
+        ...CORS_HEADERS,
         'x-meta-prompt-version': version,
         'x-debug-accept': acceptHeader,
         'x-debug-user-agent': userAgent,
         'x-debug-is-browser': String(isBrowser),
         'x-debug-is-bot': String(isBot),
         'x-debug-referrer': referrer,
-        'x-generated-at': new Date().toISOString()
+        'x-generated-at': new Date().toISOString(),
+        'vary': 'Accept, User-Agent',
       };
+
+      // /llms.txt is always the default meta-prompt as plain text. Drop the
+      // meta-prompt's noindex header because /llms.txt is listed in sitemap.xml.
+      if (path === '/llms.txt') {
+        const llmsHeaders = {
+          ...commonHeaders,
+          'content-type': 'text/plain; charset=utf-8',
+          'link': `<${DOCS_ORIGIN}/llms.txt>; rel="canonical"`,
+        };
+        delete llmsHeaders['x-robots-tag'];
+        delete llmsHeaders['x-human-access'];
+        return new Response(metaPromptText, { headers: llmsHeaders });
+      }
+
+      // Explicit text/markdown request (e.g. Accept: text/markdown) on / and /v{n}.
+      if (prefersMarkdown(acceptHeader)) {
+        return new Response(metaPromptText, {
+          headers: {
+            ...commonHeaders,
+            'content-type': 'text/markdown; charset=utf-8',
+          }
+        });
+      }
 
       // If client explicitly requests plain text, serve it regardless of user agent
       if (wantsPlainText) {
@@ -136,10 +295,20 @@ export default {
         });
       }
 
+      // A .txt path is always the raw meta-prompt.
+      if (explicitText) {
+        return new Response(metaPromptText, {
+          headers: {
+            'content-type': 'text/plain; charset=utf-8',
+            ...commonHeaders,
+          }
+        });
+      }
+
       // Show HTML for both browsers and bots
       if (isBot || isBrowser) {
         // The root page in a browser is the API reference; /v{n} keeps the meta-prompt HTML view.
-        if (url.pathname === '/') {
+        if (path === '/') {
           const pageResponse = await fetch(`${apiDocsBase}/index.html`, { cf: { cacheTtl: 300, cacheEverything: true } });
           if (!pageResponse.ok) {
             throw new Error('Failed to fetch api-docs/index.html');
@@ -157,7 +326,7 @@ export default {
         }
 
         // Fetch HTML template
-        const templateResponse = await fetch('https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/index.html');
+        const templateResponse = await fetch(`${RAW_BASE}/index.html`);
         if (!templateResponse.ok) {
           throw new Error('Failed to fetch HTML template');
         }
