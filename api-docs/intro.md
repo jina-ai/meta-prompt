@@ -9,6 +9,8 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Transcribe a document image (OCR) with jina-ocr-v1 | [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |
 | Answer a choice, yes/no or score question with jina-decision-v1 | [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
 | Run prompt-injection or tool-safety guardrail checks | [MCP security_check](https://mcp.jina.ai/v1) · [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
+| Gate risky bash commands or proposed tool calls before execution | [MCP security_check](https://mcp.jina.ai/v1) (`command-safety`, `tool-guardrails`) · [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
+| Inspect charts, figures or tables fail-closed | [MCP read_url / capture_screenshot_url / extract_pdf / decide](https://mcp.jina.ai/v1) · [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |
 | Call search, read, rerank, dedup, decide and security_check as agent tools | [MCP server](https://mcp.jina.ai/v1) · `pip install jina-cli` |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](#tag/model-list/GET/v1/models) |
@@ -17,7 +19,7 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 
 **Authentication.** Send `Authorization: Bearer <your Jina API key>`. Get a free key with 10M free tokens at https://jina.ai/?sui=apikey. Reader also answers without a key, at a lower rate limit; Search needs one. The MCP server works without a key for `primer`, `read_url` (full page), `capture_screenshot_url`, `guess_datetime_url` and `search_jina_blog`.
 
-**Guardrails.** `jina-decision-v1` returns a probability for every offered answer and no generated text. Use `decide` for your own choice (2 to 255 options), yes/no or score (2 to 10 levels) questions, and `security_check` for the named packs (prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, security triage). On MCP, `?safety_filter=on` or `safety_filter: true` screens returned web text, and `?verify=on` or `verify: true` checks that a passage answers a `question`.
+**Guardrails.** `jina-decision-v1` returns a probability for every offered answer and no generated text. Use `decide` for your own choice (2 to 255 options), yes/no or score (2 to 10 levels) questions, and `security_check` for the named packs (prompt injection, tool and command guardrails, secret exfiltration, malicious skills, policy refusal, security triage). On MCP, `?safety_filter=on` or `safety_filter: true` screens returned web text, and `?verify=on` or `verify: true` checks that a passage answers a `question`. For pre-execution command/tool gating and fail-closed chart or table verification, combine `jina-decision-v1` intent and safety probabilities with deterministic code invariants and hold when confidence is low.
 
 **EU.** `eu.r.jina.ai` and `eu.s.jina.ai` keep all processing inside the EU.
 
