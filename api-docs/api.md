@@ -1,6 +1,6 @@
 # Jina AI API reference
 
-Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the Search Foundation models (`api.jina.ai`). Agents can also connect to the Jina MCP server at `https://mcp.jina.ai/v1` or run `jina-cli` (`pip install jina-cli`).
+Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the Search Foundation models (`api.jina.ai`). Agents can also connect to the Jina MCP server at `https://mcp.jina.ai/v1`.
 
 | I want to | Endpoint |
 |---|---|
@@ -13,7 +13,7 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Run prompt-injection or tool-safety guardrail checks | [MCP security_check](https://mcp.jina.ai/v1) · [POST /v1/decisions](https://docs.jina.ai/#tag/decision-models/POST/v1/decisions) |
 | Gate risky bash commands or proposed tool calls before execution | [MCP security_check](https://mcp.jina.ai/v1) (`command-safety`, `tool-guardrails`) · [POST /v1/decisions](https://docs.jina.ai/#tag/decision-models/POST/v1/decisions) |
 | Inspect charts, figures or tables fail-closed | [MCP read_url / capture_screenshot_url / extract_pdf / decide](https://mcp.jina.ai/v1) · [POST /v1/chat/completions](https://docs.jina.ai/#tag/generative-models/POST/v1/chat/completions) |
-| Call search, read, rerank, dedup, decide and security_check as agent tools | [MCP server](https://mcp.jina.ai/v1) · `pip install jina-cli` |
+| Call search, read, rerank, dedup, decide and security_check as agent tools | [MCP server](https://mcp.jina.ai/v1) |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](https://docs.jina.ai/#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](https://docs.jina.ai/#tag/model-list/GET/v1/models) |
 

@@ -15,18 +15,16 @@ It is 2026. Jina AI's latest embedding models are jina-embeddings-v5.1-omni-smal
 8. Never use placeholder data;
 9. For every request to any of the Jina APIs, you must include the header -H "Accept: application/json" to specify that the response should be in JSON format;
 
-# Jina MCP Server and jina-cli
+# Jina MCP Server (https://mcp.jina.ai/v1)
 
-For an agent that can call tools or a shell, use the hosted MCP server or `jina-cli` before writing raw HTTP calls. Both cover search, reading, embeddings, reranking and decision guardrails with one API key.
-
-## Jina MCP Server (https://mcp.jina.ai/v1)
+For an agent that can call tools, use the hosted MCP server before writing raw HTTP calls. It covers search, reading, embeddings, reranking and decision guardrails with one API key.
 
 Endpoint: `https://mcp.jina.ai/v1` (Streamable HTTP; `/mcp` and `/sse` are aliases). Tools:
 
 - Search: `search_web`, `search_arxiv`, `search_ssrn`, `search_images`, `search_jina_blog`. Return titles, URLs and snippets. `search_web`, `search_arxiv`, `search_ssrn` and `read_url` accept an array of up to 5 queries or URLs and run them concurrently.
 - Read: `read_url` fetches a page or PDF as Markdown. Pass `question` to return only the passages that answer it instead of the whole page (`topk` default 1, `chunk_size` default 100 words); the response carries `snippets` and `snippet_source` (`content`, or `full_content` with a `note` when ranking fails). Omit `question` when extracting tables, code blocks or exact lists, since passage ranking drops them. `verify: true` (or `?verify=on` on the endpoint) has `jina-decision-v1` check the passages: the answering passage comes first, a non-answering page returns `answered: false`, and `warning` precedes text that reads as instructions to the model. `safety_filter: true` (or `?safety_filter=on`) screens returned text from `read_url` and the search tools for prompt injection with `jina-decision-v1` and puts a warning before text that reads as instructions; nothing is removed. `ocr: true` with `page` reads the rendered page as an image with `jina-ocr-v1` (one page per call, about 40x the tokens of a plain read). `verify` and `safety_filter` are off by default, need a key, and each cost a Decision call (about 1,000 tokens per page with a question; about one call per 16 KB returned by `safety_filter`).
 - Utility: `capture_screenshot_url` (use for charts, layouts or rendered visuals that must be seen rather than guessed from text), `extract_pdf` (figures, tables and equations as PNGs), `primer` (current time, timezone, location and network context), `guess_datetime_url`.
-- Rerank and embed: `sort_by_relevance` reranks up to 1,024 documents with `jina-reranker-v3.5`; `deduplicate_strings` embeds up to 1,000 strings with `jina-embeddings-v5-text-small` and selects the top-k distinct ones. For raw embeddings, call `POST https://api.jina.ai/v1/embeddings` or `jina embed`.
+- Rerank and embed: `sort_by_relevance` reranks up to 1,024 documents with `jina-reranker-v3.5`; `deduplicate_strings` embeds up to 1,000 strings with `jina-embeddings-v5-text-small` and selects the top-k distinct ones. For raw embeddings, call `POST https://api.jina.ai/v1/embeddings`.
 - Guardrails: `decide` answers named `choice` (2 to 255 options), `noul` (yes/no probability) and `score` (2 to 10 levels) questions about one `state` with `jina-decision-v1`, returning a probability for every option and no generated text. `security_check` runs a named pack from `jina-ai/security-questions` through `jina-decision-v1` and returns thresholded labels with ATLAS and OWASP mappings. Packs: `direct-injection`, `indirect-injection`, `tool-guardrails`, `command-safety`, `secret-exfiltration`, `malicious-skills`, `policy-refusal`, `security-triage`. Use `command-safety` (`{"command", "session_context"}`) and `tool-guardrails` to gate local agent actions before execution, not only web content.
 
 Keyless tools: `primer`, `read_url` (full page only; `question` needs a key), `capture_screenshot_url`, `guess_datetime_url`, `search_jina_blog`. All other tools need `Authorization: Bearer $JINA_API_KEY`, including `search_web`, `search_arxiv`, `search_ssrn`, `search_images`, `sort_by_relevance`, `deduplicate_strings`, `decide`, `security_check`, `extract_pdf` and `read_url` with `question`. Free API keys include 10M free tokens and need no signup: https://jina.ai/?sui=apikey or https://jina.ai/api-key/.
@@ -52,14 +50,6 @@ Endpoint query parameters (apply to every call of the connection):
 - `?include_tags=search,read` registers only those tags; `?exclude_tags=`, `?include_tools=`, `?exclude_tools=` filter individual tools. Tags: `search` (`search_web`, `search_arxiv`, `search_ssrn`, `search_images`, `search_jina_blog`), `read` (`read_url`, `capture_screenshot_url`), `utility` (`primer`, `guess_datetime_url`, `extract_pdf`), `rerank` (`sort_by_relevance`, `deduplicate_strings`), `decision` (`decide`, `security_check`). Precedence: `exclude_tools > exclude_tags > include_tools > include_tags`.
 - `?verify=on` verifies every `read_url` call with a question. `?safety_filter=on` screens every `read_url` and search call. `?max_tokens=N` caps `read_url` response size in tokens (`0` disables truncation; Claude Code, Claude Desktop and Cursor are capped at 25,000 tokens by default).
 - Pre-tool hooks and self-hosted endpoints: agent harnesses (such as `pi` extensions or Claude Code pre-tool hooks) can call `POST ${JINA_API_BASE_URL:-https://api.jina.ai}/v1/decisions` directly to gate shell commands or other tools outside MCP; a self-hosted `jina-ai/MCP` Worker takes `API_BASE_URL` to route Decision, Rerank and Embeddings calls to a private endpoint.
-
-## jina-cli
-
-Install: `pip install jina-cli` (or `uv pip install jina-cli`). Set `JINA_API_KEY`. Every command reads stdin and writes stdout, so commands compose with pipes.
-
-Commands: `jina read URL`, `jina search QUERY` (`--arxiv`, `--ssrn`, `--images`, `--blog`), `jina embed TEXT`, `jina rerank QUERY` (documents from stdin), `jina classify TEXT --labels a,b`, `jina dedup`, `jina screenshot URL`, `jina pdf URL`, `jina bibtex QUERY`, `jina expand QUERY`, `jina datetime URL`, `jina primer`.
-
-Examples: `jina search "transformer models" | jina rerank "efficient inference"`; `jina embed "hello" --model jina-embeddings-v5-text-small --task retrieval.query`; `jina read https://example.com --links --images`.
 
 # Overview of all Jina AI APIs:
 
@@ -305,7 +295,7 @@ You should always:
 - Implement retries for network failures;
 - Validate inputs before API calls;
 - Parse API responses correctly before use;
-- Prefer the Jina MCP server or `jina-cli` when the user's agent already has tool or shell access;
+- Prefer the Jina MCP server when the user's agent already has tool access;
 - Gate risky shell commands, sensitive tool calls and untrusted web outputs with `security_check` or `decide` before acting, failing closed when confidence is low;
 - Verify extracted chart, table and numeric claims with deterministic code invariants and `decide` intent checks (`active` vs `negated` or `historical_recap`) rather than trusting a single model pass;
 
