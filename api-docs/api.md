@@ -300,6 +300,7 @@ Responses:
 - `429`: Too Many Requests
 - `451`: Unavailable For Legal Reasons
 - `500`: Internal Server Error
+- `501`: Not Implemented
 - `503`: Service Unavailable
 
 #### GET https://r.jina.ai/{url}
@@ -424,6 +425,7 @@ Responses:
 - `429`: Too Many Requests
 - `451`: Unavailable For Legal Reasons
 - `500`: Internal Server Error
+- `501`: Not Implemented
 - `503`: Service Unavailable
 
 #### POST https://r.jina.ai/read
@@ -633,6 +635,7 @@ Responses:
 - `429`: Too Many Requests
 - `451`: Unavailable For Legal Reasons
 - `500`: Internal Server Error
+- `501`: Not Implemented
 - `503`: Service Unavailable
 
 #### GET https://r.jina.ai/echo/{rest}
