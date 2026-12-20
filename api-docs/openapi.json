@@ -1308,21 +1308,6 @@
             },
             "headers": {}
           },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Reader_ServiceFeatureNotConfiguredError@0x3a"
-                    }
-                  ]
-                }
-              }
-            },
-            "headers": {}
-          },
           "503": {
             "description": "Service Unavailable",
             "content": {
@@ -1330,7 +1315,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3b"
+                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3a"
                     }
                   ]
                 }
@@ -2358,7 +2343,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -2373,7 +2358,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -2822,7 +2807,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x44"
+                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x43"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -2845,7 +2830,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x45"
+                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x44"
                     }
                   ]
                 }
@@ -3076,21 +3061,6 @@
             },
             "headers": {}
           },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Reader_ServiceFeatureNotConfiguredError@0x3a"
-                    }
-                  ]
-                }
-              }
-            },
-            "headers": {}
-          },
           "503": {
             "description": "Service Unavailable",
             "content": {
@@ -3098,7 +3068,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3b"
+                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3a"
                     }
                   ]
                 }
@@ -4148,7 +4118,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x44"
+                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x43"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -4171,7 +4141,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x45"
+                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x44"
                     }
                   ]
                 }
@@ -4402,21 +4372,6 @@
             },
             "headers": {}
           },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Reader_ServiceFeatureNotConfiguredError@0x3a"
-                    }
-                  ]
-                }
-              }
-            },
-            "headers": {}
-          },
           "503": {
             "description": "Service Unavailable",
             "content": {
@@ -4424,7 +4379,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3b"
+                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3a"
                     }
                   ]
                 }
@@ -5447,7 +5402,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -5462,7 +5417,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -5911,7 +5866,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x44"
+                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x43"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -5934,7 +5889,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x45"
+                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x44"
                     }
                   ]
                 }
@@ -6165,21 +6120,6 @@
             },
             "headers": {}
           },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Reader_ServiceFeatureNotConfiguredError@0x3a"
-                    }
-                  ]
-                }
-              }
-            },
-            "headers": {}
-          },
           "503": {
             "description": "Service Unavailable",
             "content": {
@@ -6187,7 +6127,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3b"
+                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3a"
                     }
                   ]
                 }
@@ -7217,7 +7157,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -7232,7 +7172,7 @@
                     "$ref": "#/components/schemas/Reader_JinaEmbeddingsAuthDTO@0x0b"
                   },
                   {
-                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3c"
+                    "$ref": "#/components/schemas/Reader_CrawlerOptionsHeaderOnly@0x3b"
                   },
                   {
                     "$ref": "#/components/schemas/Reader_CrawlerOptions@0x28"
@@ -7681,7 +7621,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x44"
+                          "$ref": "#/components/schemas/Reader_FormattedPageDto@0x43"
                         }
                       ],
                       "summary": "The result payload you expect",
@@ -7704,7 +7644,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x45"
+                      "$ref": "#/components/schemas/Reader_OutputServerEventStream@0x44"
                     }
                   ]
                 }
@@ -7935,21 +7875,6 @@
             },
             "headers": {}
           },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Reader_ServiceFeatureNotConfiguredError@0x3a"
-                    }
-                  ]
-                }
-              }
-            },
-            "headers": {}
-          },
           "503": {
             "description": "Service Unavailable",
             "content": {
@@ -7957,7 +7882,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3b"
+                      "$ref": "#/components/schemas/Reader_ServiceNodeResourceDrainError@0x3a"
                     }
                   ]
                 }
@@ -8101,7 +8026,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ResourceNotFoundError@0x46"
+                      "$ref": "#/components/schemas/Reader_ResourceNotFoundError@0x45"
                     }
                   ]
                 }
@@ -8324,7 +8249,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/Reader_ResourceNotFoundError@0x46"
+                      "$ref": "#/components/schemas/Reader_ResourceNotFoundError@0x45"
                     }
                   ]
                 }
@@ -18469,7 +18394,7 @@
         ],
         "description": "Enum<\"true\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"structured\" | \"s1\" | \"s2\" | \"s3\" | \"s4\" | \"s5\">"
       },
-      "Reader_CrawlerOptionsHeaderOnly@0x3c": {
+      "Reader_CrawlerOptionsHeaderOnly@0x3b": {
         "title": "CrawlerOptionsHeaderOnly",
         "type": "object",
         "properties": {
@@ -19520,41 +19445,7 @@
           "message"
         ]
       },
-      "Reader_ServiceFeatureNotConfiguredError@0x3a": {
-        "title": "ServiceFeatureNotConfiguredError",
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "number",
-            "summary": "Expect HTTP response codes",
-            "description": "[REQUIRED]\n\nExpect HTTP response codes",
-            "default": 501
-          },
-          "status": {
-            "type": "number",
-            "summary": "Application status code for the error in extension to HTTP status codes",
-            "description": "[REQUIRED]\n\nApplication status code for the error in extension to HTTP status codes",
-            "default": 50101
-          },
-          "message": {
-            "type": "string",
-            "description": "[REQUIRED]"
-          },
-          "readableMessage": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": {
-          "description": "Can be any value - string, number, boolean, array or object.",
-          "nullable": true
-        },
-        "required": [
-          "code",
-          "status",
-          "message"
-        ]
-      },
-      "Reader_ServiceNodeResourceDrainError@0x3b": {
+      "Reader_ServiceNodeResourceDrainError@0x3a": {
         "title": "ServiceNodeResourceDrainError",
         "type": "object",
         "properties": {
@@ -19588,7 +19479,7 @@
           "message"
         ]
       },
-      "Reader_FormattedPageDto@0x44": {
+      "Reader_FormattedPageDto@0x43": {
         "title": "FormattedPageDto",
         "type": "object",
         "properties": {
@@ -19611,7 +19502,7 @@
           "chunks": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Reader_Array<string>@0x3d"
+                "$ref": "#/components/schemas/Reader_Array<string>@0x3c"
               }
             ]
           },
@@ -19628,16 +19519,8 @@
           "screenshotUrl": {
             "type": "string"
           },
-          "screenshot": {
-            "type": "string",
-            "format": "binary"
-          },
           "pageshotUrl": {
             "type": "string"
-          },
-          "pageshot": {
-            "type": "string",
-            "format": "binary"
           },
           "numPages": {
             "type": "number"
@@ -19651,14 +19534,14 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x3e"
+                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x3d"
                   }
                 ]
               },
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Array<string>@0x3f"
+                    "$ref": "#/components/schemas/Reader_Array<string>@0x3e"
                   }
                 ]
               }
@@ -19673,14 +19556,14 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x40"
+                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x3f"
                   }
                 ]
               },
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Array<string>@0x41"
+                    "$ref": "#/components/schemas/Reader_Array<string>@0x40"
                   }
                 ]
               }
@@ -19698,7 +19581,7 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x42"
+                    "$ref": "#/components/schemas/Reader_Record<string|symbol, string>@0x41"
                   }
                 ]
               }
@@ -19713,22 +19596,11 @@
               {
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/Reader_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43"
+                    "$ref": "#/components/schemas/Reader_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x42"
                   }
                 ]
               }
             ]
-          },
-          "ldJson": {
-            "description": "Can be any value - string, number, boolean, array or object.",
-            "nullable": true
-          },
-          "responseHeaders": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            },
-            "properties": {}
           },
           "httpStatus": {
             "type": "number"
@@ -19745,14 +19617,14 @@
           "url"
         ]
       },
-      "Reader_Array<string>@0x3d": {
+      "Reader_Array<string>@0x3c": {
         "title": "Array<string>",
         "type": "array",
         "items": {
           "type": "string"
         }
       },
-      "Reader_Record<string|symbol, string>@0x3e": {
+      "Reader_Record<string|symbol, string>@0x3d": {
         "title": "Record<string|symbol, string>",
         "type": "object",
         "properties": {},
@@ -19760,14 +19632,14 @@
           "type": "string"
         }
       },
-      "Reader_Array<string>@0x3f": {
+      "Reader_Array<string>@0x3e": {
         "title": "Array<string>",
         "type": "array",
         "items": {
           "type": "string"
         }
       },
-      "Reader_Record<string|symbol, string>@0x40": {
+      "Reader_Record<string|symbol, string>@0x3f": {
         "title": "Record<string|symbol, string>",
         "type": "object",
         "properties": {},
@@ -19775,14 +19647,14 @@
           "type": "string"
         }
       },
-      "Reader_Array<string>@0x41": {
+      "Reader_Array<string>@0x40": {
         "title": "Array<string>",
         "type": "array",
         "items": {
           "type": "string"
         }
       },
-      "Reader_Record<string|symbol, string>@0x42": {
+      "Reader_Record<string|symbol, string>@0x41": {
         "title": "Record<string|symbol, string>",
         "type": "object",
         "properties": {},
@@ -19790,7 +19662,7 @@
           "type": "string"
         }
       },
-      "Reader_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43": {
+      "Reader_Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x42": {
         "title": "Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>",
         "type": "object",
         "properties": {},
@@ -19846,12 +19718,12 @@
           ]
         }
       },
-      "Reader_OutputServerEventStream@0x45": {
+      "Reader_OutputServerEventStream@0x44": {
         "type": "string",
         "format": "binary",
         "description": "Binary data (stream)"
       },
-      "Reader_ResourceNotFoundError@0x46": {
+      "Reader_ResourceNotFoundError@0x45": {
         "title": "ResourceNotFoundError",
         "type": "object",
         "properties": {
