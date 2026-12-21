@@ -185,7 +185,20 @@ export default {
       // /v{n} and /v{n}.txt  a specific meta-prompt version
       // Every other path returns 404.
       const apiDocsBase = (env && env.API_DOCS_BASE) || 'https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/api-docs';
-      const moved = { '/api': '/', '/api/': '/', '/api/openapi.json': '/openapi.json' };
+      const moved = {
+        '/api': '/',
+        '/api/': '/',
+        '/api/openapi.json': '/openapi.json',
+        '/index.html': '/',
+        '/favicon.ico': 'https://jina.ai/favicon.ico',
+        '/reader': 'https://jina.ai/reader/',
+        '/reader/': 'https://jina.ai/reader/',
+        '/reader/overview': 'https://jina.ai/reader/',
+        '/reader/overview/': 'https://jina.ai/reader/',
+        '/reader-api': 'https://jina.ai/reader/',
+        '/reader-api/': 'https://jina.ai/reader/',
+        '/v1/models': 'https://api.jina.ai/v1/models',
+      };
       if (moved[path]) {
         return Response.redirect(new URL(moved[path], url).toString(), 301);
       }
