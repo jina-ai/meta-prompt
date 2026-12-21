@@ -21007,8 +21007,16 @@
           "screenshotUrl": {
             "type": "string"
           },
+          "screenshot": {
+            "type": "string",
+            "format": "binary"
+          },
           "pageshotUrl": {
             "type": "string"
+          },
+          "pageshot": {
+            "type": "string",
+            "format": "binary"
           },
           "numPages": {
             "type": "number"
@@ -21089,6 +21097,17 @@
                 ]
               }
             ]
+          },
+          "ldJson": {
+            "description": "Can be any value - string, number, boolean, array or object.",
+            "nullable": true
+          },
+          "responseHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "properties": {}
           },
           "httpStatus": {
             "type": "number"
