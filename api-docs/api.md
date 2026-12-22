@@ -787,6 +787,426 @@ Responses:
 
 Search the web and get the result pages back in an LLM-friendly format.
 
+#### GET https://s.jina.ai/llms.txt
+
+**llmsTxt**
+
+Concise Markdown index for LLMs and AI agents (llmstxt.org).
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/llms.txt
+
+**llmsTxt**
+
+Concise Markdown index for LLMs and AI agents (llmstxt.org).
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/llms-full.txt
+
+**llmsFullTxt**
+
+Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/llms-full.txt
+
+**llmsFullTxt**
+
+Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/skill.md
+
+**agentSkillMdLower**
+
+Lowercase alias for SKILL.md.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/skill.md
+
+**agentSkillMdLower**
+
+Lowercase alias for SKILL.md.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/SKILL.md
+
+**agentSkillMd**
+
+Installable Agent Skill document (SKILL.md) for coding and research agents.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/SKILL.md
+
+**agentSkillMd**
+
+Installable Agent Skill document (SKILL.md) for coding and research agents.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/agents.md
+
+**agentsMdLower**
+
+Lowercase alias for AGENTS.md.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/agents.md
+
+**agentsMdLower**
+
+Lowercase alias for AGENTS.md.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/AGENTS.md
+
+**agentsMd**
+
+Concise integration instructions for coding agents (AGENTS.md).
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/AGENTS.md
+
+**agentsMd**
+
+Concise integration instructions for coding agents (AGENTS.md).
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/api-catalog
+
+**wellKnownApiCatalog**
+
+RFC 9727 API Catalog linkset describing this service.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/api-catalog
+
+**wellKnownApiCatalog**
+
+RFC 9727 API Catalog linkset describing this service.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/mcp/server-card.json
+
+**wellKnownMcpServerCard**
+
+MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/mcp/server-card.json
+
+**wellKnownMcpServerCard**
+
+MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/mcp.json
+
+**wellKnownMcpJson**
+
+MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/mcp.json
+
+**wellKnownMcpJson**
+
+MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/agent.json
+
+**wellKnownAgentJson**
+
+Alias for /.well-known/agent-card.json.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/agent.json
+
+**wellKnownAgentJson**
+
+Alias for /.well-known/agent-card.json.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/agent-card.json
+
+**wellKnownAgentCard**
+
+A2A Agent Card describing Jina Reader and Search capabilities.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/agent-card.json
+
+**wellKnownAgentCard**
+
+A2A Agent Card describing Jina Reader and Search capabilities.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/agent-skills/index.json
+
+**wellKnownAgentSkillsIndex**
+
+Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/agent-skills/index.json
+
+**wellKnownAgentSkillsIndex**
+
+Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/ai-catalog.json
+
+**wellKnownAiCatalog**
+
+Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/ai-catalog.json
+
+**wellKnownAiCatalog**
+
+Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/oauth-protected-resource/mcp
+
+**wellKnownOAuthProtectedResourceMcp**
+
+RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/oauth-protected-resource/mcp
+
+**wellKnownOAuthProtectedResourceMcp**
+
+RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/oauth-protected-resource
+
+**wellKnownOAuthProtectedResource**
+
+RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/oauth-protected-resource
+
+**wellKnownOAuthProtectedResource**
+
+RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/openid-configuration/mcp
+
+**wellKnownOpenIdConfigMcp**
+
+OIDC not-supported response for /mcp sub-path discovery.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/openid-configuration/mcp
+
+**wellKnownOpenIdConfigMcp**
+
+OIDC not-supported response for /mcp sub-path discovery.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/openid-configuration
+
+**wellKnownOpenIdConfig**
+
+OIDC not-supported response directing clients to Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/openid-configuration
+
+**wellKnownOpenIdConfig**
+
+OIDC not-supported response directing clients to Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/oauth-authorization-server/mcp
+
+**wellKnownOAuthAuthServerMcp**
+
+OAuth 2.1 not-supported response for /mcp sub-path discovery.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/oauth-authorization-server/mcp
+
+**wellKnownOAuthAuthServerMcp**
+
+OAuth 2.1 not-supported response for /mcp sub-path discovery.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/.well-known/oauth-authorization-server
+
+**wellKnownOAuthAuthServer**
+
+Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/.well-known/oauth-authorization-server
+
+**wellKnownOAuthAuthServer**
+
+Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/mcp/
+
+**mcpRedirectSlash**
+
+Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+
+Responses:
+- `200`: OK
+
+#### POST https://s.jina.ai/mcp/
+
+**mcpRedirectSlash**
+
+Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+
+Request body (`application/json`):
+- any
+
+Responses:
+- `200`: OK
+
+#### DELETE https://s.jina.ai/mcp/
+
+**mcpRedirectSlash**
+
+Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/mcp/
+
+**mcpRedirectSlash**
+
+Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+
+Responses:
+- `200`: OK
+
+#### GET https://s.jina.ai/mcp
+
+**mcpRedirect**
+
+Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### POST https://s.jina.ai/mcp
+
+**mcpRedirect**
+
+Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Request body (`application/json`):
+- any
+
+Responses:
+- `200`: OK
+
+#### DELETE https://s.jina.ai/mcp
+
+**mcpRedirect**
+
+Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
+#### HEAD https://s.jina.ai/mcp
+
+**mcpRedirect**
+
+Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+
+Responses:
+- `200`: OK
+
 #### GET https://s.jina.ai/{q}
 
 **Search the web**
@@ -805,7 +1225,7 @@ Parameters:
 - `base` (query, "initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (query, string): Base64 encoded PDF.
 - `file` (query, string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
+- `page` (query, number): pagination index.
 - `respondWith` (query, "content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (query, boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` (query, "none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -826,7 +1246,7 @@ Parameters:
 - `withIframe` (query, boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (query, boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (query, boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
-- `webBotAuth` (query, boolean | string | "authority" | "target-uri")
+- `webBotAuth` (query, boolean | string | "authority" | "target-uri"): Sign outgoing requests with HTTP Message Signatures
 - `setCookies` (query, any | string): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `exportStorageState` (query, boolean | string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `proxyUrl` (query, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
@@ -836,7 +1256,7 @@ Parameters:
 - `engine` (query, "google" | "bing" | "reader"): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
 - `injectPageScript` (query, string): JavaScript to run in each result page before extraction, inline or as a URL.
 - `injectFrameScript` (query, string): Like `injectPageScript`, for frames.
-- `timeout` (query, number): - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
+- `timeout` (query, number): Specify timeout in seconds. Max 180. - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 - `locale` (query, string): Specify browser locale for the page.
 - `referer` (query, string): Specify referer for the page.
 - `tokenBudget` (query, number): Specify a budget in tokens. If the resulting token cost exceeds the budget, the request is rejected. Note this parameter is ignored for the search endpoint.
@@ -844,10 +1264,10 @@ Parameters:
 - `instruction` (query, string)
 - `jsonSchema` (query, any): Can be any value - string, number, boolean, array or object.
 - `robotsTxt` (query, boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
-- `zeroDataRetention` (query, boolean | string)
+- `zeroDataRetention` (query, boolean | string): When set to 1, prevent the result of this request to be cached in the system.
 - `respondTiming` (query, "html" | "visible-content" | "mutation-idle" | "resource-idle" | "media-idle" | "network-idle"): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
 - `markdownChunking` (query, "true" | "h1" | "h2" | "h3" | "h4" | "h5" | "structured" | "s1" | "s2" | "s3" | "s4" | "s5" | string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
-- `maxTokens` (query, number): - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
+- `maxTokens` (query, number): Trim the response content at a maximum number of tokens. - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 - `ext` (query, string): Search operator `ext:` (file extension).
 - `filetype` (query, string): Search operator `filetype:`, e.g. `pdf`.
 - `intitle` (query, string): Search operator `intitle:`: words that must appear in the page title.
@@ -864,43 +1284,47 @@ Parameters:
 - `q` (path, string, required): The search query. Not needed when the query is already in the path (`https://s.jina.ai/<query>`).
 - `nfpr` (query, boolean): Passed to the search engine; on Google, `true` turns off query auto-correction.
 - `Accept` (header, string): Specifies your preference for the response format. Supported formats: - text/event-stream - application/json or text/json - text/plain
-- `X-Cache-Tolerance` (header, string): Sets internal cache tolerance in seconds if this header is specified with a integer.
-- `X-No-Cache` (header, string): Ignores internal cache if this header is specified with a value. Equivalent to X-Cache-Tolerance: 0
+- `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
+- `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
+- `X-Base` (header, string): Select base modes of relative URLs. Supported: initial, final
+- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `X-Respond-With` (header, string): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
-- `X-Wait-For-Selector` (header, string): Specifies a CSS selector to wait for the appearance of such an element before returning. Example: `X-Wait-For-Selector: .content-block`
-- `X-Target-Selector` (header, string): Specifies a CSS selector for return target instead of the full html. Implies `X-Wait-For-Selector: (same selector)`
-- `X-Remove-Selector` (header, string): Specifies a CSS selector to remove elements from the full html. Example `X-Remove-Selector: nav`
-- `X-Keep-Img-Data-Url` (header, string): Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format) Example `X-Keep-Img-Data-Url: true`
-- `X-Proxy-Url` (header, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
-- `X-Proxy-Resources` (header, string): Whether to load resources like image/style/scripts via the proxy server.
-- `X-Proxy` (header, string): Use a proxy server provided by us. Optionally specify two-letter country code.
-- `X-Robots-Txt` (header, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
-- `DNT` (header, string): When set to 1, prevent the result of this request to be cached in the system.
-- `X-Set-Cookie` (header, string): Sets cookie(s) to the headless browser for your request. Syntax is the same with standard Set-Cookie
-- `X-Export-Storage-State` (header, string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `X-With-Generated-Alt` (header, string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
-- `X-With-Images-Summary` (header, string): Enable dedicated summary section for images on the page.
-- `X-With-links-Summary` (header, string): Enable dedicated summary section for hyper links on the page.
-- `X-Retain-Links` (header, string): Link retention modes. Supported modes: - all: all links - none: no links - text: only link text - gpt-oss: gpt-oss link citation format `【{id}†.*】`
 - `X-Retain-Images` (header, string): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
 - `X-Retain-Media` (header, string): Media retention modes for video, audio, and embedded video iframes. Supported modes: - none: no media - text: plain label, e.g. `Video 1` - link: markdown link, e.g. `[Video 1](url)` (default) - image: markdown image syntax, e.g. `![Video 1](url)` - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
 - `X-Preset` (header, string): Apply a preset configuration for common scenarios. Supported presets: - reader: optimized for display to human users - index: optimized for semantic indexing - research: optimized for academic/research AI agents - agent: optimized for day-to-day AI agents - spider: optimized for recursive site crawling Preset values are applied only to options not explicitly set by the caller.
+- `X-Retain-Links` (header, string): Link retention modes. Supported modes: - all: all links - none: no links - text: only link text - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+- `X-With-Links-Summary` (header, string): Enable dedicated summary section for hyper links on the page.
+- `X-With-Images-Summary` (header, string): Enable dedicated summary section for images on the page.
+- `X-No-Cache` (header, string): Ignores internal cache if this header is specified with a value. Equivalent to X-Cache-Tolerance: 0
+- `X-Remove-Overlay` (header, string): Specify whether to remove overlay elements from the page.
+- `X-Detach-Invisibles` (header, string): Temporarily detach elements with computed `display:none` before snapshotting, then restore them. Requires the browser engine and disables caching.
+- `X-Cache-Tolerance` (header, string): Sets internal cache tolerance in seconds if this header is specified with a integer.
+- `X-Target-Selector` (header, string): Specifies a CSS selector for return target instead of the full html. Implies `X-Wait-For-Selector: (same selector)`
+- `X-Wait-For-Selector` (header, string): Specifies a CSS selector to wait for the appearance of such an element before returning. Example: `X-Wait-For-Selector: .content-block`
+- `X-Remove-Selector` (header, string): Specifies a CSS selector to remove elements from the full html. Example `X-Remove-Selector: nav`
+- `X-Keep-Img-Data-Url` (header, string): Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format) Example `X-Keep-Img-Data-Url: true`
 - `X-With-Iframe` (header, string): Enable filling iframe contents into main. (violates standards)
 - `X-With-Shadow-Dom` (header, string): Enable filling shadow dom contents into main. (violates standards)
 - `X-Skip-Cert-Verification` (header, string): Enable skipping SSL certificate verification. (violates security best practices)
+- `X-Web-Bot-Auth` (header, string): Sign outgoing requests with HTTP Message Signatures
+- `X-Set-Cookie` (header, string): Sets cookie(s) to the headless browser for your request. Syntax is the same with standard Set-Cookie
+- `X-Export-Storage-State` (header, string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
+- `X-Proxy-Url` (header, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
+- `X-Proxy-Resources` (header, string): Whether to load resources like image/style/scripts via the proxy server.
+- `X-Proxy` (header, string): Use a proxy server provided by us. Optionally specify two-letter country code.
 - `X-User-Agent` (header, string): Override User-Agent. Several special values: - browser: use the internal browser UA - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA - inherit / pass-through: use the User-Agent from the request context if applicable - bot: Use a pre-defined bot User-Agent from this service - diversify: Use a diversified browser User-Agent Or specify your own user agent string. Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA. Default: browser
+- `X-Engine` (header, string): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
 - `X-Timeout` (header, string): Specify timeout in seconds. Max 180.
 - `X-Locale` (header, string): Specify browser locale for the page.
 - `X-Referer` (header, string): Specify referer for the page.
 - `X-Token-Budget` (header, string): Specify a budget in tokens. If the resulting token cost exceeds the budget, the request is rejected. Note this parameter is ignored for the search endpoint.
-- `X-Max-Tokens` (header, string): Trim the response content at a maximum number of tokens.
 - `X-Assert-Status-Code` (header, string): Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+- `X-Robots-Txt` (header, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
+- `DNT` (header, string): When set to 1, prevent the result of this request to be cached in the system.
 - `X-Respond-Timing` (header, string): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
-- `X-Engine` (header, string): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
-- `X-Base` (header, string): Select base modes of relative URLs. Supported: initial, final
-- `X-Remove-Overlay` (header, string): Specify whether to remove overlay elements from the page.
-- `X-Detach-Invisibles` (header, string): Temporarily detach elements with computed `display:none` before snapshotting, then restore them. Requires the browser engine and disables caching.
 - `X-Markdown-Chunking` (header, string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
+- `X-Max-Tokens` (header, string): Trim the response content at a maximum number of tokens.
 - `X-Md-Heading-Style` (header, string): Heading style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: setext, atx
 - `X-Md-Hr` (header, string): Hr text of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
 - `X-Md-Bullet-List-Marker` (header, string): Bullet list marker of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: -, +, *
@@ -908,9 +1332,6 @@ Parameters:
 - `X-Md-Strong-Delimiter` (header, string): Strong delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: **, __
 - `X-Md-Link-Style` (header, string): Link style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: inlined, referenced, discarded
 - `X-Md-Link-Reference-Style` (header, string): Link reference style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: full, collapsed, shortcut, discarded
-- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
-- `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
-- `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 
 Responses:
 - `200`: OK
@@ -939,7 +1360,7 @@ Parameters:
 - `base` (query, "initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (query, string): Base64 encoded PDF.
 - `file` (query, string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (query, number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
+- `page` (query, number): pagination index.
 - `respondWith` (query, "content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (query, boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` (query, "none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -960,7 +1381,7 @@ Parameters:
 - `withIframe` (query, boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (query, boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (query, boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
-- `webBotAuth` (query, boolean | string | "authority" | "target-uri")
+- `webBotAuth` (query, boolean | string | "authority" | "target-uri"): Sign outgoing requests with HTTP Message Signatures
 - `setCookies` (query, any | string): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `exportStorageState` (query, boolean | string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `proxyUrl` (query, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
@@ -970,7 +1391,7 @@ Parameters:
 - `engine` (query, "google" | "bing" | "reader"): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
 - `injectPageScript` (query, string): JavaScript to run in each result page before extraction, inline or as a URL.
 - `injectFrameScript` (query, string): Like `injectPageScript`, for frames.
-- `timeout` (query, number): - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
+- `timeout` (query, number): Specify timeout in seconds. Max 180. - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 - `locale` (query, string): Specify browser locale for the page.
 - `referer` (query, string): Specify referer for the page.
 - `tokenBudget` (query, number): Specify a budget in tokens. If the resulting token cost exceeds the budget, the request is rejected. Note this parameter is ignored for the search endpoint.
@@ -978,10 +1399,10 @@ Parameters:
 - `instruction` (query, string)
 - `jsonSchema` (query, any): Can be any value - string, number, boolean, array or object.
 - `robotsTxt` (query, boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
-- `zeroDataRetention` (query, boolean | string)
+- `zeroDataRetention` (query, boolean | string): When set to 1, prevent the result of this request to be cached in the system.
 - `respondTiming` (query, "html" | "visible-content" | "mutation-idle" | "resource-idle" | "media-idle" | "network-idle"): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
 - `markdownChunking` (query, "true" | "h1" | "h2" | "h3" | "h4" | "h5" | "structured" | "s1" | "s2" | "s3" | "s4" | "s5" | string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
-- `maxTokens` (query, number): - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
+- `maxTokens` (query, number): Trim the response content at a maximum number of tokens. - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 - `ext` (query, string): Search operator `ext:` (file extension).
 - `filetype` (query, string): Search operator `filetype:`, e.g. `pdf`.
 - `intitle` (query, string): Search operator `intitle:`: words that must appear in the page title.
@@ -998,43 +1419,47 @@ Parameters:
 - `q` (query, string): The search query. Not needed when the query is already in the path (`https://s.jina.ai/<query>`).
 - `nfpr` (query, boolean): Passed to the search engine; on Google, `true` turns off query auto-correction.
 - `Accept` (header, string): Specifies your preference for the response format. Supported formats: - text/event-stream - application/json or text/json - text/plain
-- `X-Cache-Tolerance` (header, string): Sets internal cache tolerance in seconds if this header is specified with a integer.
-- `X-No-Cache` (header, string): Ignores internal cache if this header is specified with a value. Equivalent to X-Cache-Tolerance: 0
+- `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
+- `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
+- `X-Base` (header, string): Select base modes of relative URLs. Supported: initial, final
+- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
 - `X-Respond-With` (header, string): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
-- `X-Wait-For-Selector` (header, string): Specifies a CSS selector to wait for the appearance of such an element before returning. Example: `X-Wait-For-Selector: .content-block`
-- `X-Target-Selector` (header, string): Specifies a CSS selector for return target instead of the full html. Implies `X-Wait-For-Selector: (same selector)`
-- `X-Remove-Selector` (header, string): Specifies a CSS selector to remove elements from the full html. Example `X-Remove-Selector: nav`
-- `X-Keep-Img-Data-Url` (header, string): Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format) Example `X-Keep-Img-Data-Url: true`
-- `X-Proxy-Url` (header, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
-- `X-Proxy-Resources` (header, string): Whether to load resources like image/style/scripts via the proxy server.
-- `X-Proxy` (header, string): Use a proxy server provided by us. Optionally specify two-letter country code.
-- `X-Robots-Txt` (header, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
-- `DNT` (header, string): When set to 1, prevent the result of this request to be cached in the system.
-- `X-Set-Cookie` (header, string): Sets cookie(s) to the headless browser for your request. Syntax is the same with standard Set-Cookie
-- `X-Export-Storage-State` (header, string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
 - `X-With-Generated-Alt` (header, string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
-- `X-With-Images-Summary` (header, string): Enable dedicated summary section for images on the page.
-- `X-With-links-Summary` (header, string): Enable dedicated summary section for hyper links on the page.
-- `X-Retain-Links` (header, string): Link retention modes. Supported modes: - all: all links - none: no links - text: only link text - gpt-oss: gpt-oss link citation format `【{id}†.*】`
 - `X-Retain-Images` (header, string): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
 - `X-Retain-Media` (header, string): Media retention modes for video, audio, and embedded video iframes. Supported modes: - none: no media - text: plain label, e.g. `Video 1` - link: markdown link, e.g. `[Video 1](url)` (default) - image: markdown image syntax, e.g. `![Video 1](url)` - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
 - `X-Preset` (header, string): Apply a preset configuration for common scenarios. Supported presets: - reader: optimized for display to human users - index: optimized for semantic indexing - research: optimized for academic/research AI agents - agent: optimized for day-to-day AI agents - spider: optimized for recursive site crawling Preset values are applied only to options not explicitly set by the caller.
+- `X-Retain-Links` (header, string): Link retention modes. Supported modes: - all: all links - none: no links - text: only link text - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+- `X-With-Links-Summary` (header, string): Enable dedicated summary section for hyper links on the page.
+- `X-With-Images-Summary` (header, string): Enable dedicated summary section for images on the page.
+- `X-No-Cache` (header, string): Ignores internal cache if this header is specified with a value. Equivalent to X-Cache-Tolerance: 0
+- `X-Remove-Overlay` (header, string): Specify whether to remove overlay elements from the page.
+- `X-Detach-Invisibles` (header, string): Temporarily detach elements with computed `display:none` before snapshotting, then restore them. Requires the browser engine and disables caching.
+- `X-Cache-Tolerance` (header, string): Sets internal cache tolerance in seconds if this header is specified with a integer.
+- `X-Target-Selector` (header, string): Specifies a CSS selector for return target instead of the full html. Implies `X-Wait-For-Selector: (same selector)`
+- `X-Wait-For-Selector` (header, string): Specifies a CSS selector to wait for the appearance of such an element before returning. Example: `X-Wait-For-Selector: .content-block`
+- `X-Remove-Selector` (header, string): Specifies a CSS selector to remove elements from the full html. Example `X-Remove-Selector: nav`
+- `X-Keep-Img-Data-Url` (header, string): Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format) Example `X-Keep-Img-Data-Url: true`
 - `X-With-Iframe` (header, string): Enable filling iframe contents into main. (violates standards)
 - `X-With-Shadow-Dom` (header, string): Enable filling shadow dom contents into main. (violates standards)
 - `X-Skip-Cert-Verification` (header, string): Enable skipping SSL certificate verification. (violates security best practices)
+- `X-Web-Bot-Auth` (header, string): Sign outgoing requests with HTTP Message Signatures
+- `X-Set-Cookie` (header, string): Sets cookie(s) to the headless browser for your request. Syntax is the same with standard Set-Cookie
+- `X-Export-Storage-State` (header, string): Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl. When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request. Requires the browser engine and disables caching.
+- `X-Proxy-Url` (header, string): Specifies your custom proxy if you prefer to use one. Supported protocols: - http - https - socks4 - socks5 For authentication, https://user:pass@host:port
+- `X-Proxy-Resources` (header, string): Whether to load resources like image/style/scripts via the proxy server.
+- `X-Proxy` (header, string): Use a proxy server provided by us. Optionally specify two-letter country code.
 - `X-User-Agent` (header, string): Override User-Agent. Several special values: - browser: use the internal browser UA - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA - inherit / pass-through: use the User-Agent from the request context if applicable - bot: Use a pre-defined bot User-Agent from this service - diversify: Use a diversified browser User-Agent Or specify your own user agent string. Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA. Default: browser
+- `X-Engine` (header, string): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
 - `X-Timeout` (header, string): Specify timeout in seconds. Max 180.
 - `X-Locale` (header, string): Specify browser locale for the page.
 - `X-Referer` (header, string): Specify referer for the page.
 - `X-Token-Budget` (header, string): Specify a budget in tokens. If the resulting token cost exceeds the budget, the request is rejected. Note this parameter is ignored for the search endpoint.
-- `X-Max-Tokens` (header, string): Trim the response content at a maximum number of tokens.
 - `X-Assert-Status-Code` (header, string): Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+- `X-Robots-Txt` (header, string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
+- `DNT` (header, string): When set to 1, prevent the result of this request to be cached in the system.
 - `X-Respond-Timing` (header, string): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
-- `X-Engine` (header, string): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
-- `X-Base` (header, string): Select base modes of relative URLs. Supported: initial, final
-- `X-Remove-Overlay` (header, string): Specify whether to remove overlay elements from the page.
-- `X-Detach-Invisibles` (header, string): Temporarily detach elements with computed `display:none` before snapshotting, then restore them. Requires the browser engine and disables caching.
 - `X-Markdown-Chunking` (header, string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
+- `X-Max-Tokens` (header, string): Trim the response content at a maximum number of tokens.
 - `X-Md-Heading-Style` (header, string): Heading style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: setext, atx
 - `X-Md-Hr` (header, string): Hr text of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
 - `X-Md-Bullet-List-Marker` (header, string): Bullet list marker of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: -, +, *
@@ -1042,9 +1467,6 @@ Parameters:
 - `X-Md-Strong-Delimiter` (header, string): Strong delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: **, __
 - `X-Md-Link-Style` (header, string): Link style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: inlined, referenced, discarded
 - `X-Md-Link-Reference-Style` (header, string): Link reference style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: full, collapsed, shortcut, discarded
-- `X-Page` (header, string): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
-- `X-Preload-Url` (header, string): URL to preload before scraping. Ignored when no URL is provided.
-- `X-No-Service-Worker` (header, string): Disable service workers when running the browser. Useful for bypassing service-worker-based caching or interception.
 
 Request body (`application/json`):
 - `url` (string): The URL to read. Not needed when the URL is already in the path (`https://r.jina.ai/<url>`).
@@ -1054,7 +1476,7 @@ Request body (`application/json`):
 - `base` ("initial" | "final", default "final"): Select base modes of relative URLs. Supported: initial, final
 - `pdf` (string): Base64 encoded PDF.
 - `file` (string): Base64-encoded file (PDF, DOC, XLS, PPT, ...) to convert instead of a URL.
-- `page` (number): Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.). 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`. At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page. Ignored when the target is not a document.
+- `page` (number): pagination index.
 - `respondWith` ("content" | "markdown" | "html" | "text" | "pageshot" | "screenshot" | "vlm" | "readerlm-v2" | "frontmatter" | "readability" | "jina-ocr-v1" | "jina-ocr" | ... (15 values) | string, default "content"): Specifies the (non-default) form of the crawled data you prefer. Supported formats: - markdown - html - text - pageshot - screenshot - content - frontmatter - any combination of the above - vlm - jina-ocr-v1 - jina-ocr - readerlm-v2 Default: content
 - `withGeneratedAlt` (boolean | string): Enable automatic alt-text generating for images without an meaningful alt-text. Note: Does not work when `X-Respond-With` is specified
 - `retainImages` ("none" | "all" | "alt" | "all_p" | "alt_p", default "all"): Image retention modes. Supported modes: - all: all images - none: no images - alt: only alt text - all_p: all images and with generated alt text - alt_p: only alt text and with generated alt
@@ -1075,7 +1497,7 @@ Request body (`application/json`):
 - `withIframe` (boolean | string | string): Enable filling iframe contents into main. (violates standards)
 - `withShadowDom` (boolean | string): Enable filling shadow dom contents into main. (violates standards)
 - `skipCertVerification` (boolean | string): Enable skipping SSL certificate verification. (violates security best practices)
-- `webBotAuth` (boolean | string | "authority" | "target-uri")
+- `webBotAuth` (boolean | string | "authority" | "target-uri"): Sign outgoing requests with HTTP Message Signatures
 - `setCookies` (array<any | string>): Cookies to send when fetching each result page, for pages that need a login. Requests with cookies are not cached.
 - `storageState` (StorageState)
   - `cookies` (array<Cookie>, default [])
@@ -1098,7 +1520,7 @@ Request body (`application/json`):
 - `engine` ("google" | "bing" | "reader"): Specify the engine to use for crawling. Supported: browser, direct, cf-browser-rendering
 - `injectPageScript` (array<string>): JavaScript to run in each result page before extraction, inline or as a URL.
 - `injectFrameScript` (array<string>): Like `injectPageScript`, for frames.
-- `timeout` (number): - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
+- `timeout` (number): Specify timeout in seconds. Max 180. - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 - `locale` (string): Specify browser locale for the page.
 - `referer` (string): Specify referer for the page.
 - `tokenBudget` (number): Specify a budget in tokens. If the resulting token cost exceeds the budget, the request is rejected. Note this parameter is ignored for the search endpoint.
@@ -1113,15 +1535,15 @@ Request body (`application/json`):
 - `instruction` (string)
 - `jsonSchema` (any): Can be any value - string, number, boolean, array or object.
 - `robotsTxt` (boolean | string | string): Load and conform to the respective robot.txt on the target origin. Optionally specify a bot UA to check against.
-- `zeroDataRetention` (boolean | string)
+- `zeroDataRetention` (boolean | string): When set to 1, prevent the result of this request to be cached in the system.
 - `markdown` (TurnDownTweakableOptions)
-  - `headingStyle` ("setext" | "atx"): Turndown options > headingStyle
-  - `hr` (string): Turndown options > hr - Some validators will be applied on value(s): (v) =&gt; v.length &gt; 0 &amp;&amp; v.length &lt;= 128
-  - `bulletListMarker` ("-" | "+" | "*"): Turndown options > bulletListMarker
-  - `emDelimiter` ("_" | "*"): Turndown options > emDelimiter
-  - `strongDelimiter` ("__" | "**"): Turndown options > strongDelimiter
-  - `linkStyle` ("inlined" | "referenced" | "discarded"): Turndown options > linkStyle
-  - `linkReferenceStyle` ("full" | "collapsed" | "shortcut" | "discarded"): Turndown options > linkReferenceStyle
+  - `headingStyle` ("setext" | "atx"): Heading style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: setext, atx
+  - `hr` (string): Hr text of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). - Some validators will be applied on value(s): (v) =&gt; v.length &gt; 0 &amp;&amp; v.length &lt;= 128
+  - `bulletListMarker` ("-" | "+" | "*"): Bullet list marker of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: -, +, *
+  - `emDelimiter` ("_" | "*"): Em delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: _, *
+  - `strongDelimiter` ("**" | "__"): Strong delimiter of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: **, __
+  - `linkStyle` ("inlined" | "referenced" | "discarded"): Link style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: inlined, referenced, discarded
+  - `linkReferenceStyle` ("full" | "collapsed" | "shortcut" | "discarded"): Link reference style of the generated markdown. This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options). Supported: full, collapsed, shortcut, discarded
 - `ocr` (OCRPreferences)
   - `preferEndToEnd` (boolean): Prefer end-to-end OCR mode (over PDF text)
   - `preferImgOrder` (boolean): Prefer better image order over particular markdown format (only applies in end-to-end mode)
@@ -1130,7 +1552,7 @@ Request body (`application/json`):
   - `table` (boolean, default true): Table blocks should go through OCR (only applies in non-end-to-end mode)
 - `respondTiming` ("html" | "visible-content" | "mutation-idle" | "resource-idle" | "media-idle" | "network-idle"): Explicitly specify the respond timing. One of the following: - html: directly return unrendered HTML - visible-content: return immediately when any content becomes available - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s - network-idle: wait for full load of webpage, also known as networkidle0.
 - `markdownChunking` ("true" | "h1" | "h2" | "h3" | "h4" | "h5" | "structured" | "s1" | "s2" | "s3" | "s4" | "s5" | string): Opt-in markdown chunking. Supported values: - true - h1 - h2 - h3 - h4 - h5 - structured - s1 - s2 - s3 - s4 - s5 Note if you are expecting text return, the chunking is done by injecting character \u001D
-- `maxTokens` (number): - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
+- `maxTokens` (number): Trim the response content at a maximum number of tokens. - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 - `customHeader` (object)
 - `ext` (array<string>): Search operator `ext:` (file extension).
 - `filetype` (array<string>): Search operator `filetype:`, e.g. `pdf`.
