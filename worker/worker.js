@@ -197,6 +197,10 @@ export default {
         '/reader/overview/': 'https://jina.ai/reader/',
         '/reader-api': 'https://jina.ai/reader/',
         '/reader-api/': 'https://jina.ai/reader/',
+        '/capabilities/reader': 'https://jina.ai/reader/',
+        '/capabilities/reader/': 'https://jina.ai/reader/',
+        '/advanced/reader': 'https://jina.ai/reader/',
+        '/advanced/reader/': 'https://jina.ai/reader/',
         '/v1/models': 'https://api.jina.ai/v1/models',
       };
       if (moved[path]) {
