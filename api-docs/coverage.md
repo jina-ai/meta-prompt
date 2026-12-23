@@ -2,25 +2,19 @@
 
 Visible operations only. Add the missing texts to `api-docs/overrides.mjs`; they survive every rebuild.
 
-38 of 576 parameters and body fields have no description.
+32 of 579 parameters and body fields have no description.
 
 ## POST r.jina.ai/
 
-- query `webBotAuth`
 - query `instruction`
-- query `zeroDataRetention`
 
 ## GET r.jina.ai/{url}
 
-- query `webBotAuth`
 - query `instruction`
-- query `zeroDataRetention`
 
 ## POST r.jina.ai/read
 
-- query `webBotAuth`
 - query `instruction`
-- query `zeroDataRetention`
 
 ## GET r.jina.ai/echo/{rest}
 

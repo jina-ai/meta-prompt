@@ -18,6 +18,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 const OUT = dirname(fileURLToPath(import.meta.url));
 const SCALAR_VERSION = '1.74.0';
@@ -245,10 +246,15 @@ function merge(loaded) {
         out.paths[p] = item;
         continue;
       }
-      // Two hosts can serve the same path (Reader and Search both have a root index page).
-      // Keep one path item, per-operation servers when the hosts differ, and let a visible
-      // operation win over a hidden twin on the same method.
+      // Two hosts can serve the same path (Reader and Search both have a root index page and
+      // the same discovery endpoints). Keep one path item, per-operation servers when the hosts
+      // differ, let a visible operation win over a hidden twin on the same method, and fold an
+      // identical visible operation served by another host into the same operation's servers.
       const sameServers = JSON.stringify(existing.servers) === JSON.stringify(item.servers);
+      const sameOp = (x, y) => {
+        const shape = (o) => { const c = { ...o }; delete c.tags; delete c.operationId; delete c.servers; return c; };
+        return isDeepStrictEqual(shape(x), shape(y));
+      };
       for (const m of METHODS) {
         const a = existing[m];
         const b = item[m];
@@ -259,7 +265,14 @@ function merge(loaded) {
         }
         const ah = !!a['x-scalar-ignore'];
         const bh = !!b['x-scalar-ignore'];
-        if (!ah && !bh) throw new Error(`path ${p} ${m.toUpperCase()} from ${k} already exists`);
+        if (!ah && !bh) {
+          if (!sameOp(a, b)) throw new Error(`path ${p} ${m.toUpperCase()} from ${k} already exists`);
+          if (!sameServers) {
+            const servers = [...(existing.servers || out.servers), ...(item.servers || out.servers)];
+            a.servers = servers.filter((s, i) => servers.findIndex((x) => x.url === s.url) === i);
+          }
+          continue;
+        }
         if (ah && !bh) existing[m] = b;
       }
       if (!sameServers) {
