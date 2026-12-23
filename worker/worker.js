@@ -206,6 +206,15 @@ export default {
       if (moved[path]) {
         return Response.redirect(new URL(moved[path], url).toString(), 301);
       }
+      if (
+        path.startsWith('/reader/') ||
+        path === '/concepts/reader' ||
+        path.startsWith('/concepts/reader/') ||
+        path === '/learn/reader-api' ||
+        path.startsWith('/learn/reader-api/')
+      ) {
+        return Response.redirect('https://jina.ai/reader/', 301);
+      }
       let apiDoc = null;
       if (path === '/api.md') {
         apiDoc = ['api.md', 'text/markdown; charset=utf-8'];
