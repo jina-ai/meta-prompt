@@ -11819,6 +11819,35 @@
         }
       ]
     },
+    "/security": {
+      "get": {
+        "tags": [
+          "Reader"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain; charset=utf-8": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "summary": "readerSecurityInfo",
+        "description": "For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.",
+        "operationId": "reader_get_security"
+      },
+      "servers": [
+        {
+          "url": "https://r.jina.ai"
+        }
+      ]
+    },
     "/.well-known/http-message-signatures-directory": {
       "get": {
         "tags": [

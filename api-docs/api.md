@@ -1186,6 +1186,15 @@ Request body (`application/json`):
 Responses:
 - `200`: OK
 
+#### GET https://r.jina.ai/security
+
+**readerSecurityInfo**
+
+For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.
+
+Responses:
+- `200`: OK
+
 #### GET https://r.jina.ai/.well-known/http-message-signatures-directory
 
 **webBotAuthDirectory**
