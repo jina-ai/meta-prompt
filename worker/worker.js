@@ -211,7 +211,13 @@ export default {
         path === '/concepts/reader' ||
         path.startsWith('/concepts/reader/') ||
         path === '/learn/reader-api' ||
-        path.startsWith('/learn/reader-api/')
+        path.startsWith('/learn/reader-api/') ||
+        path === '/api/reader' ||
+        path.startsWith('/api/reader/') ||
+        path === '/http-api/reader' ||
+        path.startsWith('/http-api/reader/') ||
+        path === '/api/jina-reader' ||
+        path.startsWith('/api/jina-reader/')
       ) {
         return Response.redirect('https://jina.ai/reader/', 301);
       }
@@ -238,6 +244,8 @@ export default {
         });
       }
 
+      const rawFetchOpts = { cf: { cacheTtl: 300, cacheEverything: true } };
+
       // Determine version from path or get default.
       let version;
       let explicitText = false;
@@ -247,7 +255,7 @@ export default {
         explicitText = Boolean(match[2]);
       } else if (path === '/' || path === '/llms.txt') {
         // Fetch default version from GitHub
-        const defaultVersionResponse = await fetch(`${RAW_BASE}/default`);
+        const defaultVersionResponse = await fetch(`${RAW_BASE}/default`, rawFetchOpts);
         if (!defaultVersionResponse.ok) {
           throw new Error('Failed to fetch default version');
         }
@@ -257,7 +265,7 @@ export default {
       }
 
       // Fetch headers configuration
-      const headersResponse = await fetch(`${RAW_BASE}/headers.json`);
+      const headersResponse = await fetch(`${RAW_BASE}/headers.json`, rawFetchOpts);
       if (!headersResponse.ok) {
         throw new Error('Failed to fetch headers configuration');
       }
@@ -265,7 +273,7 @@ export default {
       const staticHeaders = JSON.parse(headersText);
 
       // Fetch the meta prompt content
-      const metaPromptResponse = await fetch(`${RAW_BASE}/${version}.txt`);
+      const metaPromptResponse = await fetch(`${RAW_BASE}/${version}.txt`, rawFetchOpts);
       if (metaPromptResponse.status === 404) {
         return notFound();
       }
@@ -352,7 +360,7 @@ export default {
         }
 
         // Fetch HTML template
-        const templateResponse = await fetch(`${RAW_BASE}/index.html`);
+        const templateResponse = await fetch(`${RAW_BASE}/index.html`, rawFetchOpts);
         if (!templateResponse.ok) {
           throw new Error('Failed to fetch HTML template');
         }
