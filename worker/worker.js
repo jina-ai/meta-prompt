@@ -206,6 +206,20 @@ export default {
       if (moved[path]) {
         return Response.redirect(new URL(moved[path], url).toString(), 301);
       }
+      // Legacy static assets from the old docs site now live on jina.ai.
+      const legacyAssets = {
+        '/_static/logo-black.svg': 'https://jina.ai/logo-black.svg',
+      };
+      if (legacyAssets[path]) {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            location: legacyAssets[path],
+            'cache-control': 'public, max-age=3600',
+            ...CORS_HEADERS,
+          },
+        });
+      }
       if (
         path.startsWith('/reader/') ||
         path === '/concepts/reader' ||
