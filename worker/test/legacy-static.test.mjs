@@ -55,3 +55,56 @@ test('OPTIONS preflight returns CORS headers', async () => {
   assert.equal(response.headers.get('access-control-allow-headers'), '*');
   assert.equal(response.headers.get('access-control-max-age'), '86400');
 });
+
+test('browser GET / fetches only api-docs/index.html and retries once on upstream 503', async () => {
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  let attempts = 0;
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    attempts += 1;
+    if (attempts === 1) return new Response('upstream error', { status: 503 });
+    return new Response('<html><body>Jina API Docs</body></html>', { status: 200 });
+  };
+  try {
+    const response = await request('/', {
+      headers: {
+        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/146.0.0.0',
+        accept: 'text/html,application/xhtml+xml',
+      },
+    });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8');
+    assert.equal(response.headers.get('link'), '<https://docs.jina.ai/>; rel="canonical"');
+    assert.equal(response.headers.get('x-robots-tag'), null);
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((u) => u.endsWith('/api-docs/index.html')), `unexpected calls: ${calls}`);
+    assert.match(await response.text(), /Jina API Docs/);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('browser GET / with Accept: text/markdown still serves meta-prompt markdown', async () => {
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.endsWith('/default')) return new Response('v16\n', { status: 200 });
+    if (u.endsWith('/headers.json')) return new Response('{"x-provider":"jina-ai"}', { status: 200 });
+    if (u.endsWith('/v16.txt')) return new Response('# Jina Meta Prompt', { status: 200 });
+    return new Response('not found', { status: 404 });
+  };
+  try {
+    const response = await request('/', {
+      headers: {
+        'user-agent': 'Mozilla/5.0 Chrome/146.0.0.0',
+        accept: 'text/markdown',
+      },
+    });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
+    assert.equal(await response.text(), '# Jina Meta Prompt');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

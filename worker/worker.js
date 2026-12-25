@@ -98,6 +98,23 @@ function textResponse(body, contentType, extraHeaders = {}) {
   });
 }
 
+async function fetchWithRetry(url, opts) {
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(url, opts);
+      if (response.status < 500 || attempt === 1) {
+        return response;
+      }
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 1) throw err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw lastErr;
+}
+
 export default {
   async fetch(request, env, ctx) {
     // Handle CORS preflight
@@ -244,8 +261,10 @@ export default {
       } else if (path === '/llms-full.txt') {
         apiDoc = ['api.md', 'text/markdown; charset=utf-8'];
       }
+      const rawFetchOpts = { cf: { cacheTtl: 300, cacheEverything: true } };
+
       if (apiDoc) {
-        const docResponse = await fetch(`${apiDocsBase}/${apiDoc[0]}`, { cf: { cacheTtl: 300, cacheEverything: true } });
+        const docResponse = await fetchWithRetry(`${apiDocsBase}/${apiDoc[0]}`, rawFetchOpts);
         if (!docResponse.ok) {
           throw new Error(`Failed to fetch api-docs/${apiDoc[0]}`);
         }
@@ -259,7 +278,24 @@ export default {
         });
       }
 
-      const rawFetchOpts = { cf: { cacheTtl: 300, cacheEverything: true } };
+      // Browsers and bots hitting / get the Scalar API reference directly without three extra
+      // raw.githubusercontent.com fetches for default/headers/meta-prompt that are discarded.
+      if (path === '/' && !prefersMarkdown(acceptHeader) && !wantsPlainText && (isBot || isBrowser)) {
+        const pageResponse = await fetchWithRetry(`${apiDocsBase}/index.html`, rawFetchOpts);
+        if (!pageResponse.ok) {
+          throw new Error('Failed to fetch api-docs/index.html');
+        }
+        return new Response(pageResponse.body, {
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'cache-control': 'public, max-age=300',
+            'x-content-type-options': 'nosniff',
+            'link': `<${DOCS_ORIGIN}/>; rel="canonical"`,
+            'vary': 'Accept, User-Agent',
+            ...CORS_HEADERS,
+          },
+        });
+      }
 
       // Determine version from path or get default.
       let version;
@@ -270,7 +306,7 @@ export default {
         explicitText = Boolean(match[2]);
       } else if (path === '/' || path === '/llms.txt') {
         // Fetch default version from GitHub
-        const defaultVersionResponse = await fetch(`${RAW_BASE}/default`, rawFetchOpts);
+        const defaultVersionResponse = await fetchWithRetry(`${RAW_BASE}/default`, rawFetchOpts);
         if (!defaultVersionResponse.ok) {
           throw new Error('Failed to fetch default version');
         }
@@ -280,7 +316,7 @@ export default {
       }
 
       // Fetch headers configuration
-      const headersResponse = await fetch(`${RAW_BASE}/headers.json`, rawFetchOpts);
+      const headersResponse = await fetchWithRetry(`${RAW_BASE}/headers.json`, rawFetchOpts);
       if (!headersResponse.ok) {
         throw new Error('Failed to fetch headers configuration');
       }
@@ -288,7 +324,7 @@ export default {
       const staticHeaders = JSON.parse(headersText);
 
       // Fetch the meta prompt content
-      const metaPromptResponse = await fetch(`${RAW_BASE}/${version}.txt`, rawFetchOpts);
+      const metaPromptResponse = await fetchWithRetry(`${RAW_BASE}/${version}.txt`, rawFetchOpts);
       if (metaPromptResponse.status === 404) {
         return notFound();
       }
@@ -354,28 +390,10 @@ export default {
         });
       }
 
-      // Show HTML for both browsers and bots
+      // Show HTML for both browsers and bots on /v{n} meta-prompt view
       if (isBot || isBrowser) {
-        // The root page in a browser is the API reference; /v{n} keeps the meta-prompt HTML view.
-        if (path === '/') {
-          const pageResponse = await fetch(`${apiDocsBase}/index.html`, { cf: { cacheTtl: 300, cacheEverything: true } });
-          if (!pageResponse.ok) {
-            throw new Error('Failed to fetch api-docs/index.html');
-          }
-          // This page is for people and should be indexed: drop the meta-prompt's noindex and
-          // "not for humans" headers, and make it its own canonical (headers.json points at jina.ai).
-          const pageHeaders = {
-            'content-type': 'text/html; charset=utf-8',
-            ...commonHeaders,
-            'link': '<https://docs.jina.ai/>; rel="canonical"',
-          };
-          delete pageHeaders['x-robots-tag'];
-          delete pageHeaders['x-human-access'];
-          return new Response(pageResponse.body, { headers: pageHeaders });
-        }
-
         // Fetch HTML template
-        const templateResponse = await fetch(`${RAW_BASE}/index.html`, rawFetchOpts);
+        const templateResponse = await fetchWithRetry(`${RAW_BASE}/index.html`, rawFetchOpts);
         if (!templateResponse.ok) {
           throw new Error('Failed to fetch HTML template');
         }
