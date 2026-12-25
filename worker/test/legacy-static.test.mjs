@@ -10,14 +10,14 @@ function request(path, init = {}) {
 test('GET /_static/logo-black.svg redirects to jina.ai with CORS', async () => {
   const response = await request('/_static/logo-black.svg');
   assert.equal(response.status, 301);
-  assert.equal(response.headers.get('location'), 'https://jina.ai/logo-black.svg');
+  assert.equal(response.headers.get('location'), 'https://jina.ai/logo-black.svg?v=1');
   assert.equal(response.headers.get('access-control-allow-origin'), '*');
 });
 
 test('HEAD /_static/logo-black.svg redirects to jina.ai with CORS', async () => {
   const response = await request('/_static/logo-black.svg', { method: 'HEAD' });
   assert.equal(response.status, 301);
-  assert.equal(response.headers.get('location'), 'https://jina.ai/logo-black.svg');
+  assert.equal(response.headers.get('location'), 'https://jina.ai/logo-black.svg?v=1');
   assert.equal(response.headers.get('access-control-allow-origin'), '*');
 });
 

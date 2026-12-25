@@ -206,9 +206,10 @@ export default {
       if (moved[path]) {
         return Response.redirect(new URL(moved[path], url).toString(), 301);
       }
-      // Legacy static assets from the old docs site now live on jina.ai.
+      // Legacy static assets from the old docs site now live on jina.ai. The version query
+      // picks up the live 200 even while a previously cached 404 for the bare URL expires.
       const legacyAssets = {
-        '/_static/logo-black.svg': 'https://jina.ai/logo-black.svg',
+        '/_static/logo-black.svg': 'https://jina.ai/logo-black.svg?v=1',
       };
       if (legacyAssets[path]) {
         return new Response(null, {
