@@ -11,7 +11,8 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Run prompt-injection or tool-safety guardrail checks | [MCP security_check](https://mcp.jina.ai/v1) · [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
 | Gate risky bash commands or proposed tool calls before execution | [MCP security_check](https://mcp.jina.ai/v1) (`command-safety`, `tool-guardrails`) · [POST /v1/decisions](#tag/decision-models/POST/v1/decisions) |
 | Inspect charts, figures or tables fail-closed | [MCP read_url / capture_screenshot_url / extract_pdf / decide](https://mcp.jina.ai/v1) · [POST /v1/chat/completions](#tag/generative-models/POST/v1/chat/completions) |
-| Call search, read, rerank, dedup, decide and security_check as agent tools | [MCP server](https://mcp.jina.ai/v1) |
+| Run multi-step web research and get a cited Markdown answer | [MCP deep_research](https://mcp.jina.ai/v1) |
+| Call search, read, rerank, dedup, decide, security_check and deep_research as agent tools | [MCP server](https://mcp.jina.ai/v1) |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](#tag/model-list/GET/v1/models) |
 
