@@ -2819,6 +2819,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -3292,6 +3305,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -4212,6 +4233,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -4685,6 +4719,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -5184,6 +5226,15 @@
                     ],
                     "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+                  },
+                  "keepLinkDataUrl": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                      }
+                    ],
+                    "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+                    "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
                   },
                   "withIframe": {
                     "anyOf": [
@@ -6073,6 +6124,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -6546,6 +6610,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -7442,6 +7514,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -7915,6 +8000,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -8414,6 +8507,15 @@
                     ],
                     "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+                  },
+                  "keepLinkDataUrl": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                      }
+                    ],
+                    "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+                    "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
                   },
                   "withIframe": {
                     "anyOf": [
@@ -9303,6 +9405,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -9776,6 +9891,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -10275,6 +10398,15 @@
                     ],
                     "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+                  },
+                  "keepLinkDataUrl": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+                      }
+                    ],
+                    "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+                    "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
                   },
                   "withIframe": {
                     "anyOf": [
@@ -12244,6 +12376,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -12866,6 +13011,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -13635,6 +13788,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -14257,6 +14423,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -14902,6 +15076,15 @@
                     ],
                     "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+                  },
+                  "keepLinkDataUrl": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                      }
+                    ],
+                    "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+                    "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
                   },
                   "withIframe": {
                     "anyOf": [
@@ -15739,6 +15922,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -16360,6 +16556,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -17130,6 +17334,19 @@
             }
           },
           {
+            "name": "keepLinkDataUrl",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                }
+              ],
+              "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+              "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+            }
+          },
+          {
             "name": "withIframe",
             "in": "query",
             "schema": {
@@ -17751,6 +17968,14 @@
           {
             "name": "X-Keep-Img-Data-Url",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Keep-Link-Data-Url",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
             "in": "header",
             "schema": {
               "type": "string"
@@ -18396,6 +18621,15 @@
                     ],
                     "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
                     "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+                  },
+                  "keepLinkDataUrl": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+                      }
+                    ],
+                    "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+                    "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
                   },
                   "withIframe": {
                     "anyOf": [
@@ -20975,6 +21209,15 @@
             "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
           },
+          "keepLinkDataUrl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+              }
+            ],
+            "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+          },
           "withIframe": {
             "anyOf": [
               {
@@ -21317,6 +21560,7 @@
           "readerlm-v2",
           "frontmatter",
           "readability",
+          "webxtract",
           "jina-ocr-v1",
           "jina-ocr",
           "pp-doclayoutv3",
@@ -22010,6 +22254,15 @@
             ],
             "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
+          },
+          "keepLinkDataUrl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Reader_PseudoBooleanLoose@0x0c"
+              }
+            ],
+            "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
           },
           "withIframe": {
             "anyOf": [
@@ -22954,6 +23207,14 @@
           "publishedTime": {
             "type": "string"
           },
+          "readability": {
+            "description": "Can be any value - string, number, boolean, array or object.",
+            "nullable": true
+          },
+          "webxtract": {
+            "description": "Can be any value - string, number, boolean, array or object.",
+            "nullable": true
+          },
           "html": {
             "type": "string",
             "description": "Raw HTML to convert, instead of fetching a URL. Used when no `url` is given."
@@ -23471,6 +23732,15 @@
             "summary": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`",
             "description": "Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Img-Data-Url: true`"
           },
+          "keepLinkDataUrl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Search_PseudoBooleanLoose@0x0d"
+              }
+            ],
+            "summary": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`",
+            "description": "Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)\n\nExample `X-Keep-Link-Data-Url: true`"
+          },
           "withIframe": {
             "anyOf": [
               {
@@ -23813,6 +24083,7 @@
           "readerlm-v2",
           "frontmatter",
           "readability",
+          "webxtract",
           "jina-ocr-v1",
           "jina-ocr",
           "pp-doclayoutv3",
@@ -24373,6 +24644,14 @@
           },
           "publishedTime": {
             "type": "string"
+          },
+          "readability": {
+            "description": "Can be any value - string, number, boolean, array or object.",
+            "nullable": true
+          },
+          "webxtract": {
+            "description": "Can be any value - string, number, boolean, array or object.",
+            "nullable": true
           },
           "html": {
             "type": "string",
