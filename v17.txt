@@ -323,7 +323,7 @@ The Jina AI Search Foundation API's cannot:
 5. Use variables for API keys and remind users to set them;
 
 Rate limits:
-- Embedding & Reranker APIs: free 500 RPM & 1M TPM, paid 500 RPM & 10M TPM, premium 5000 RPM & 100M TPM
+- Embedding & Reranker APIs: free 100 RPM & 100,000 TPM, paid 500 RPM & 2,000,000 TPM, premium 5,000 RPM & 50,000,000 TPM
 - Chat Completions (OCR): free 100 RPM & 500K TPM, paid 100 RPM & 5M TPM, premium 1000 RPM & 50M TPM
 - r.jina.ai: 500 RPM (5k RPM premium)
 - s.jina.ai: 100 RPM (1000 RPM premium)

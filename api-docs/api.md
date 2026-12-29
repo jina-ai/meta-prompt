@@ -54,13 +54,13 @@ Get one at [jina.ai/api-dashboard/key-manager](https://jina.ai/api-dashboard/key
 
 ### Rate limits
 
-Requests per minute and tokens per minute. Anything over a limit answers `429`.
+Requests per minute and tokens per minute. Anything over a limit answers `429`. The same limits are on [jina.ai/api-dashboard/rate-limit](https://jina.ai/api-dashboard/rate-limit/).
 
 | Endpoint | Free | Paid | Premium |
 |---|---|---|---|
-| `/v1/embeddings` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |
-| `/v1/rerank` | 500 RPM · 1M TPM | 500 RPM · 10M TPM | 5,000 RPM · 100M TPM |
-| `/v1/chat/completions` | 100 RPM · 500K TPM | 100 RPM · 5M TPM | 1,000 RPM · 50M TPM |
+| `/v1/embeddings` | 100 RPM · 100,000 TPM | 500 RPM · 2,000,000 TPM | 5,000 RPM · 50,000,000 TPM |
+| `/v1/rerank` | 100 RPM · 100,000 TPM | 500 RPM · 2,000,000 TPM | 5,000 RPM · 50,000,000 TPM |
+| `/v1/chat/completions` | 100 RPM · 500,000 TPM | 100 RPM · 5,000,000 TPM | 1,000 RPM · 50,000,000 TPM |
 
 ### Errors
 

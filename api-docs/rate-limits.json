@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "id": "reader",
+      "endpoint": "https://r.jina.ai",
+      "product": "Reader",
+      "keyless": { "rpm": 20 },
+      "free": { "rpm": 500 },
+      "paid": { "rpm": 500 },
+      "premium": { "rpm": 5000 },
+      "counting": "Output tokens",
+      "latency": "7.9s"
+    },
+    {
+      "id": "search",
+      "endpoint": "https://s.jina.ai",
+      "product": "Search",
+      "keyless": null,
+      "free": { "rpm": 100 },
+      "paid": { "rpm": 100 },
+      "premium": { "rpm": 1000 },
+      "counting": "Flat rate per request, from 10,000 tokens",
+      "latency": "2.5s"
+    },
+    {
+      "id": "embeddings",
+      "endpoint": "https://api.jina.ai/v1/embeddings",
+      "product": "Embeddings",
+      "keyless": null,
+      "free": { "rpm": 100, "tpm": 100000 },
+      "paid": { "rpm": 500, "tpm": 2000000 },
+      "premium": { "rpm": 5000, "tpm": 50000000 },
+      "counting": "Input tokens",
+      "latency": "depends on input size"
+    },
+    {
+      "id": "rerank",
+      "endpoint": "https://api.jina.ai/v1/rerank",
+      "product": "Reranker",
+      "keyless": null,
+      "free": { "rpm": 100, "tpm": 100000 },
+      "paid": { "rpm": 500, "tpm": 2000000 },
+      "premium": { "rpm": 5000, "tpm": 50000000 },
+      "counting": "Input tokens",
+      "latency": "depends on input size"
+    },
+    {
+      "id": "chat",
+      "endpoint": "https://api.jina.ai/v1/chat/completions",
+      "product": "Chat Completions",
+      "keyless": null,
+      "free": { "rpm": 100, "tpm": 500000 },
+      "paid": { "rpm": 100, "tpm": 5000000 },
+      "premium": { "rpm": 1000, "tpm": 50000000 },
+      "counting": "Input and output tokens",
+      "latency": "depends on input size"
+    }
+  ],
+  "notes": [
+    "Limits are enforced per IP address or API key and trigger as soon as either the RPM or TPM threshold is reached.",
+    "IP-based limit: 10,000 requests per 60 seconds. Per-key limits: Free 100 RPM / 100,000 TPM; Paid 500 RPM / 2,000,000 TPM; Premium 5,000 RPM / 50,000,000 TPM.",
+    "Reader maximum concurrency is around 4,000 requests, auto-scaled with real-time traffic.",
+    "Decision model jina-decision-v1 price: $0.02 per 1M input tokens on the Jina API and $0.03 per 1M input tokens on Elastic Inference Service; output and per-request fees are free."
+  ]
+}

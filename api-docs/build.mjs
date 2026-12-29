@@ -534,8 +534,47 @@ function renderMarkdown(spec) {
   return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
 
-const loaded = await Promise.all(SOURCES.map(async (src) => ({ src, spec: await fetchSpec(src) })));
+// One rate-limit file serves this API reference and jina.ai/api-dashboard/rate-limit/: rate-limits.json
+// here is the source, and the website reads it at build time. The stale table in api.jina.ai's own
+// description is replaced instead of passed through.
+const RATE_LIMITS_FILE = join(OUT, 'rate-limits.json');
+
+function rateText(limit) {
+  if (!limit) return 'blocked';
+  const n = (x) => x.toLocaleString('en-US');
+  return `${n(limit.rpm)} RPM${limit.tpm ? ` · ${n(limit.tpm)} TPM` : ''}`;
+}
+
+function applyRateLimits(spec, rateLimits) {
+  const rows = rateLimits.rows.filter((r) => r.endpoint.startsWith('https://api.jina.ai/'));
+  const section = [
+    '## Rate limits',
+    '',
+    'Requests per minute and tokens per minute. Anything over a limit answers `429`. The same limits are on [jina.ai/api-dashboard/rate-limit](https://jina.ai/api-dashboard/rate-limit/).',
+    '',
+    '| Endpoint | Free | Paid | Premium |',
+    '|---|---|---|---|',
+    ...rows.map((r) => `| \`${new URL(r.endpoint).pathname}\` | ${rateText(r.free)} | ${rateText(r.paid)} | ${rateText(r.premium)} |`),
+    '',
+  ].join('\n');
+  const description = spec.info.description || '';
+  const re = /^## Rate limits\n[\s\S]*?(?=^## |$(?![\s\S]))/m;
+  if (re.test(description)) {
+    spec.info.description = description.replace(re, `${section}\n`);
+  } else {
+    const errors = description.indexOf('\n## Errors');
+    spec.info.description = errors >= 0
+      ? `${description.slice(0, errors)}\n\n${section}${description.slice(errors)}`
+      : `${description}\n\n${section}`;
+  }
+}
+
+const [loaded, rateLimits] = await Promise.all([
+  Promise.all(SOURCES.map(async (src) => ({ src, spec: await fetchSpec(src) }))),
+  readFile(RATE_LIMITS_FILE, 'utf8').then(JSON.parse),
+]);
 const { spec: merged, stale } = merge(loaded);
+applyRateLimits(merged, rateLimits);
 const cov = coverage(merged);
 await writeFile(join(OUT, 'openapi.json'), `${JSON.stringify(merged, null, 2)}\n`);
 await writeFile(join(OUT, 'index.html'), renderHtml());
