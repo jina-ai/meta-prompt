@@ -2,13 +2,13 @@
 
 Visible operations only. Add the missing texts to `api-docs/overrides.mjs`; they survive every rebuild.
 
-32 of 589 parameters and body fields have no description.
+32 of 640 parameters and body fields have no description.
 
 ## POST r.jina.ai/
 
 - query `instruction`
 
-## GET r.jina.ai/{url}
+## GET r.jina.ai/read
 
 - query `instruction`
 
