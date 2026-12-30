@@ -188,6 +188,9 @@ export default {
           'cache-control': 'public, max-age=3600',
         });
       }
+      if (path === '/.well-known/mcp/server-card.json') {
+        return Response.redirect('https://mcp.jina.ai/.well-known/mcp/server-card.json', 301);
+      }
       if (path.startsWith('/.well-known/')) {
         return notFound();
       }
@@ -219,6 +222,12 @@ export default {
         '/advanced/reader': 'https://jina.ai/reader/',
         '/advanced/reader/': 'https://jina.ai/reader/',
         '/v1/models': 'https://api.jina.ai/v1/models',
+        '/SKILL.md': 'https://jina.ai/SKILL.md',
+        '/skill.md': 'https://jina.ai/SKILL.md',
+        '/AGENTS.md': 'https://jina.ai/AGENTS.md',
+        '/agents.md': 'https://jina.ai/AGENTS.md',
+        '/CLAUDE.md': 'https://jina.ai/CLAUDE.md',
+        '/claude.md': 'https://jina.ai/CLAUDE.md',
       };
       if (moved[path]) {
         return Response.redirect(new URL(moved[path], url).toString(), 301);

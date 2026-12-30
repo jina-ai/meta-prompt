@@ -47,6 +47,25 @@ test('/reader/foo still redirects 301 to https://jina.ai/reader/', async () => {
   assert.equal(response.headers.get('location'), 'https://jina.ai/reader/');
 });
 
+test('agent discovery files redirect 301 to canonical URLs', async () => {
+  const cases = [
+    ['/SKILL.md', 'https://jina.ai/SKILL.md'],
+    ['/skill.md', 'https://jina.ai/SKILL.md'],
+    ['/AGENTS.md', 'https://jina.ai/AGENTS.md'],
+    ['/agents.md', 'https://jina.ai/AGENTS.md'],
+    ['/CLAUDE.md', 'https://jina.ai/CLAUDE.md'],
+    ['/claude.md', 'https://jina.ai/CLAUDE.md'],
+    ['/.well-known/mcp/server-card.json', 'https://mcp.jina.ai/.well-known/mcp/server-card.json'],
+  ];
+  for (const [path, expected] of cases) {
+    const response = await request(path);
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('location'), expected, path);
+  }
+  const unknown = await request('/.well-known/unknown');
+  assert.equal(unknown.status, 404);
+});
+
 test('OPTIONS preflight returns CORS headers', async () => {
   const response = await request('/robots.txt', { method: 'OPTIONS' });
   assert.equal(response.status, 200);
