@@ -56,6 +56,13 @@ test('agent discovery files redirect 301 to canonical URLs', async () => {
     ['/CLAUDE.md', 'https://jina.ai/CLAUDE.md'],
     ['/claude.md', 'https://jina.ai/CLAUDE.md'],
     ['/.well-known/mcp/server-card.json', 'https://mcp.jina.ai/.well-known/mcp/server-card.json'],
+    ['/.well-known/mcp.json', 'https://jina.ai/.well-known/mcp.json'],
+    ['/.well-known/agent-skills/index.json', 'https://jina.ai/.well-known/agent-skills/index.json'],
+    ['/.well-known/skills/index.json', 'https://jina.ai/.well-known/skills/index.json'],
+    ['/.well-known/openapi.json', 'https://docs.jina.ai/openapi.json'],
+    ['/.well-known/llms.txt', 'https://docs.jina.ai/llms.txt'],
+    ['/docs/llms.txt', 'https://docs.jina.ai/llms.txt'],
+    ['/docs/llms-full.txt', 'https://docs.jina.ai/llms-full.txt'],
   ];
   for (const [path, expected] of cases) {
     const response = await request(path);

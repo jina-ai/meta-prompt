@@ -188,8 +188,16 @@ export default {
           'cache-control': 'public, max-age=3600',
         });
       }
-      if (path === '/.well-known/mcp/server-card.json') {
-        return Response.redirect('https://mcp.jina.ai/.well-known/mcp/server-card.json', 301);
+      const wellKnownRedirects = {
+        '/.well-known/mcp/server-card.json': 'https://mcp.jina.ai/.well-known/mcp/server-card.json',
+        '/.well-known/mcp.json': 'https://jina.ai/.well-known/mcp.json',
+        '/.well-known/agent-skills/index.json': 'https://jina.ai/.well-known/agent-skills/index.json',
+        '/.well-known/skills/index.json': 'https://jina.ai/.well-known/skills/index.json',
+        '/.well-known/openapi.json': `${DOCS_ORIGIN}/openapi.json`,
+        '/.well-known/llms.txt': `${DOCS_ORIGIN}/llms.txt`,
+      };
+      if (wellKnownRedirects[path]) {
+        return Response.redirect(wellKnownRedirects[path], 301);
       }
       if (path.startsWith('/.well-known/')) {
         return notFound();
@@ -209,6 +217,8 @@ export default {
         '/api': '/',
         '/api/': '/',
         '/api/openapi.json': '/openapi.json',
+        '/docs/llms.txt': '/llms.txt',
+        '/docs/llms-full.txt': '/llms-full.txt',
         '/index.html': '/',
         '/favicon.ico': 'https://jina.ai/favicon.ico',
         '/reader': 'https://jina.ai/reader/',
