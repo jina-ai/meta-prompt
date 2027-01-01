@@ -11,11 +11,12 @@
 // Generated outputs, next to this file:
 //   openapi.json   the three specs merged into one (docs.jina.ai/openapi.json)
 //   index.html     Scalar page that renders openapi.json (docs.jina.ai in a browser; curl still gets the meta-prompt)
-//   api.md         the same reference as Markdown (docs.jina.ai/api.md)
+//   api.md         the compact reference index as Markdown (docs.jina.ai/api.md)
+//   pages/*.md     full per-topic reference pages (docs.jina.ai/api/<slug>.md)
 //   coverage.md    visible parameters that still have no description
 //
 // Outputs carry no timestamps, so a rebuild only changes files when an input changed.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -413,8 +414,7 @@ Scalar.createApiReference('#app', ${JSON.stringify(config, null, 2)});
 `;
 }
 
-function renderMarkdown(spec) {
-  const lines = [];
+function makeMarkdownRenderer(spec, lines) {
   const resolve = makeResolver(spec);
   const one = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   // Reader/Search schema names look like "Reader_PseudoBoolean@0x10"; show "PseudoBoolean".
@@ -511,24 +511,119 @@ function renderMarkdown(spec) {
       lines.push('');
     }
   };
-
+  const serverOf = (item, op) => ((op.servers && op.servers[0].url) || (item.servers && item.servers[0].url) || spec.servers[0].url).replace(/\/$/, '');
   // Page-relative links (#tag/...) from intro.md point at the interactive page in plain text.
   const absolute = (md) => md.replace(/\]\(#/g, `](${PAGE_URL}#`);
-  lines.push('# Jina AI API reference', '', absolute(spec.info.description).replace(/^(#{1,5}) /gm, '#$1 '), '');
-  for (const group of spec['x-tagGroups']) {
-    lines.push(`## ${group.name}`, '');
-    for (const tagName of group.tags) {
-      const tag = (spec.tags || []).find((t) => t.name === tagName);
-      lines.push(`### ${tagName}`, '');
-      if (tag && tag.description) lines.push(absolute(tag.description.trim()).replace(/^#+ /gm, '**'), '');
-      for (const [p, item] of Object.entries(spec.paths)) {
-        for (const m of METHODS) {
-          const op = item[m];
-          if (!op || op['x-scalar-ignore'] || !(op.tags || []).includes(tagName)) continue;
-          const server = ((op.servers && op.servers[0].url) || (item.servers && item.servers[0].url) || spec.servers[0].url).replace(/\/$/, '');
-          renderOp(m.toUpperCase(), server + p, op, item.parameters);
-        }
+  return { resolve, one, fields, renderOp, serverOf, absolute };
+}
+
+const TOPIC_PAGE_BASE = `${PAGE_URL}api/`;
+const MODEL_TAGS = ['Model List', 'Search Foundation Models', 'Generative Models', 'Decision Models'];
+const READER_MAIN_PATHS = new Set(['/', '/{url}']);
+const TOPICS = [
+  {
+    slug: 'reader',
+    title: 'Reader',
+    match: (tags, p) => tags.includes('Reader') && READER_MAIN_PATHS.has(p),
+  },
+  {
+    slug: 'reader-read',
+    title: 'Reader /read',
+    match: (tags, p) => tags.includes('Reader') && p === '/read',
+  },
+  {
+    slug: 'reader-discovery',
+    title: 'Reader discovery',
+    match: (tags, p) => tags.includes('Reader') && !READER_MAIN_PATHS.has(p) && p !== '/read',
+  },
+  {
+    slug: 'search',
+    title: 'Search',
+    match: (tags) => tags.includes('Search'),
+  },
+  {
+    slug: 'models',
+    title: 'Models',
+    match: (tags) => tags.some((t) => MODEL_TAGS.includes(t)),
+  },
+  {
+    slug: 'batch',
+    title: 'Batch Embeddings',
+    match: (tags) => tags.includes('Batch Embeddings'),
+  },
+];
+
+// Assign every visible operation to exactly one topic. An unmatched or ambiguous operation is a
+// build error so nothing silently drops out of the reference.
+function assignTopics(spec) {
+  const bySlug = Object.fromEntries(TOPICS.map((t) => [t.slug, []]));
+  const entries = [];
+  for (const [p, item] of Object.entries(spec.paths)) {
+    for (const m of METHODS) {
+      const op = item[m];
+      if (!op || op['x-scalar-ignore']) continue;
+      const tags = op.tags || [];
+      const method = m.toUpperCase();
+      const matches = TOPICS.filter((t) => t.match(tags, p));
+      if (matches.length !== 1) {
+        throw new Error(`${method} ${p} (tags: ${tags.join(', ') || 'none'}) matches ${matches.length} topics; add a topic rule in api-docs/build.mjs`);
       }
+      const entry = { method, path: p, item, op, topic: matches[0] };
+      entries.push(entry);
+      bySlug[matches[0].slug].push(entry);
+    }
+  }
+  return { bySlug, entries };
+}
+
+function renderMarkdown(spec, topics) {
+  const lines = [];
+  const { one, serverOf, absolute } = makeMarkdownRenderer(spec, lines);
+  lines.push('# Jina AI API reference', '', absolute(spec.info.description).replace(/^(#{1,5}) /gm, '#$1 '), '');
+
+  lines.push('## Reference index', '');
+  lines.push(`Full request and response details are on the topic pages: ${TOPICS.map((t) => `[${t.title}](${TOPIC_PAGE_BASE}${t.slug}.md)`).join(' · ')}.`, '');
+  for (const topic of TOPICS) {
+    const ops = topics.bySlug[topic.slug];
+    if (!ops.length) continue;
+    const pageUrl = `${TOPIC_PAGE_BASE}${topic.slug}.md`;
+    lines.push(`### ${topic.title}`, '');
+    for (const e of ops) {
+      const summary = one(e.op.summary || e.op.description || e.op.operationId || '').replace(/\.$/, '');
+      const url = serverOf(e.item, e.op) + e.path;
+      lines.push(`- \`${e.method}\` ${url}${summary ? ` — ${summary}` : ''} · [${topic.slug}](${pageUrl})`);
+    }
+    lines.push('');
+  }
+  return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
+}
+
+function renderTopicPage(spec, topic, ops) {
+  const lines = [];
+  const { one, renderOp, serverOf, absolute } = makeMarkdownRenderer(spec, lines);
+  const tagNames = [...new Set(ops.flatMap((e) => e.op.tags || []))];
+  const tagOrder = (spec.tags || []).map((t) => t.name).filter((n) => tagNames.includes(n));
+  for (const name of tagNames) if (!tagOrder.includes(name)) tagOrder.push(name);
+  const tagOf = (name) => (spec.tags || []).find((t) => t.name === name);
+  const tagDescription = (name) => {
+    const tag = tagOf(name);
+    return tag && tag.description ? absolute(tag.description.trim()).replace(/^#+ /gm, '**') : '';
+  };
+
+  lines.push(`# ${topic.title}`, '');
+  lines.push(`Part of the [Jina AI API reference](${PAGE_URL}api.md).`, '');
+  if (tagOrder.length === 1) {
+    const desc = tagDescription(tagOrder[0]);
+    if (desc) lines.push(desc, '');
+    for (const e of ops) renderOp(e.method, serverOf(e.item, e.op) + e.path, e.op, e.item.parameters);
+  } else {
+    for (const tagName of tagOrder) {
+      const tagOps = ops.filter((e) => (e.op.tags || []).includes(tagName));
+      if (!tagOps.length) continue;
+      lines.push(`## ${tagName}`, '');
+      const desc = tagDescription(tagName);
+      if (desc) lines.push(desc, '');
+      for (const e of tagOps) renderOp(e.method, serverOf(e.item, e.op) + e.path, e.op, e.item.parameters);
     }
   }
   return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
@@ -576,9 +671,15 @@ const [loaded, rateLimits] = await Promise.all([
 const { spec: merged, stale } = merge(loaded);
 applyRateLimits(merged, rateLimits);
 const cov = coverage(merged);
+const topics = assignTopics(merged);
+const PAGES = join(OUT, 'pages');
+await mkdir(PAGES, { recursive: true });
 await writeFile(join(OUT, 'openapi.json'), `${JSON.stringify(merged, null, 2)}\n`);
 await writeFile(join(OUT, 'index.html'), renderHtml());
-await writeFile(join(OUT, 'api.md'), renderMarkdown(merged));
+await writeFile(join(OUT, 'api.md'), renderMarkdown(merged, topics));
+for (const topic of TOPICS) {
+  await writeFile(join(PAGES, `${topic.slug}.md`), renderTopicPage(merged, topic, topics.bySlug[topic.slug]));
+}
 await writeFile(join(OUT, 'coverage.md'), cov.text);
 const ops = Object.values(merged.paths).flatMap((item) => METHODS.filter((m) => item[m]).map((m) => item[m]));
 const visible = ops.filter((op) => !op['x-scalar-ignore']).length;

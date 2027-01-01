@@ -14,7 +14,7 @@ curl docs.jina.ai/v1 | llm -s 'grab all sentences from Hacker News, embed them, 
 
 ## API reference
 - `docs.jina.ai` in a browser: one interactive [Scalar](https://github.com/scalar/scalar) reference for `api.jina.ai`, `r.jina.ai` and `s.jina.ai`. `curl docs.jina.ai` (and any other non-browser client) still gets the meta-prompt text, unchanged. `/v{x}` in a browser still shows that meta-prompt version as HTML.
-- `docs.jina.ai/api.md`: the reference as Markdown. `docs.jina.ai/llms-full.txt` serves the same Markdown.
+- `docs.jina.ai/api.md`: the compact index of the reference as Markdown. `docs.jina.ai/llms-full.txt` serves the same index. The focused topic reference pages are at `docs.jina.ai/api/reader.md`, `docs.jina.ai/api/reader-read.md`, `docs.jina.ai/api/reader-discovery.md`, `docs.jina.ai/api/search.md`, `docs.jina.ai/api/models.md` and `docs.jina.ai/api/batch.md`.
 - `docs.jina.ai/openapi.json`: the three hosts' OpenAPI specs merged into one. Its Rate limits table is rebuilt from [`api-docs/rate-limits.json`](api-docs/rate-limits.json), the same file jina.ai's rate-limit page reads at build time, instead of the stale table in `api.jina.ai`'s own description.
 - `docs.jina.ai/llms.txt`: the default meta-prompt as `text/plain`; `Accept: text/markdown` on `/` or `/v{n}` returns it as `text/markdown`.
 - `docs.jina.ai/robots.txt` and `docs.jina.ai/sitemap.xml`: crawler directives and the sitemap for `docs.jina.ai`.

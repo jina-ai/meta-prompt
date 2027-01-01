@@ -134,3 +134,98 @@ test('browser GET / with Accept: text/markdown still serves meta-prompt markdown
     globalThis.fetch = origFetch;
   }
 });
+
+const TOPIC_SLUGS = ['reader', 'reader-read', 'reader-discovery', 'search', 'models', 'batch'];
+
+test('topic reference pages fetch api-docs/pages/<slug>.md and serve markdown with CORS', async () => {
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    const match = String(url).match(/\/api-docs\/pages\/([a-z-]+)\.md$/);
+    if (match) return new Response(`# ${match[1]} topic page\n`, { status: 200 });
+    return new Response('not found', { status: 404 });
+  };
+  try {
+    for (const slug of TOPIC_SLUGS) {
+      calls.length = 0;
+      const response = await request(`/api/${slug}.md`);
+      assert.equal(response.status, 200, slug);
+      assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8', slug);
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=300', slug);
+      assert.equal(response.headers.get('vary'), 'User-Agent, Accept', slug);
+      assert.equal(response.headers.get('access-control-allow-origin'), '*', slug);
+      assert.equal(response.headers.get('access-control-allow-methods'), 'GET, OPTIONS', slug);
+      assert.equal(response.headers.get('access-control-allow-headers'), '*', slug);
+      assert.equal(await response.text(), `# ${slug} topic page\n`, slug);
+      assert.deepEqual(calls, [`https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/api-docs/pages/${slug}.md`], slug);
+    }
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('topic reference page retries once on upstream 503', async () => {
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  let attempts = 0;
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    attempts += 1;
+    if (attempts === 1) return new Response('upstream error', { status: 503 });
+    return new Response('# reader\n', { status: 200 });
+  };
+  try {
+    const response = await request('/api/reader.md');
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), '# reader\n');
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((u) => u.endsWith('/api-docs/pages/reader.md')));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('/api.md and /llms-full.txt still serve api-docs/api.md', async () => {
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response('# API index\n', { status: 200 });
+  };
+  try {
+    for (const path of ['/api.md', '/llms-full.txt']) {
+      calls.length = 0;
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8', path);
+      assert.equal(await response.text(), '# API index\n', path);
+      assert.deepEqual(calls, ['https://raw.githubusercontent.com/jina-ai/meta-prompt/refs/heads/main/api-docs/api.md'], path);
+    }
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('/api exact and legacy reader paths still redirect', async () => {
+  for (const [path, expected] of [
+    ['/api', 'https://docs.jina.ai/'],
+    ['/api/', 'https://docs.jina.ai/'],
+    ['/api/reader', 'https://jina.ai/reader/'],
+    ['/api/reader/', 'https://jina.ai/reader/'],
+  ]) {
+    const response = await request(path);
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('location'), expected, path);
+  }
+});
+
+test('sitemap.xml lists the topic reference pages', async () => {
+  const response = await request('/sitemap.xml');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'application/xml; charset=utf-8');
+  const body = await response.text();
+  for (const path of ['/api.md', '/llms-full.txt', ...TOPIC_SLUGS.map((s) => `/api/${s}.md`)]) {
+    assert.ok(body.includes(`<loc>https://docs.jina.ai${path}</loc>`), path);
+  }
+});
