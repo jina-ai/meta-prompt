@@ -203,6 +203,8 @@ export default {
       const wellKnownRedirects = {
         '/.well-known/mcp/server-card.json': 'https://mcp.jina.ai/.well-known/mcp/server-card.json',
         '/.well-known/mcp.json': 'https://jina.ai/.well-known/mcp.json',
+        '/.well-known/agent.json': 'https://jina.ai/.well-known/agent-card.json',
+        '/.well-known/agent-card.json': 'https://jina.ai/.well-known/agent-card.json',
         '/.well-known/agent-skills/index.json': 'https://jina.ai/.well-known/agent-skills/index.json',
         '/.well-known/skills/index.json': 'https://jina.ai/.well-known/skills/index.json',
         '/.well-known/openapi.json': `${DOCS_ORIGIN}/openapi.json`,
@@ -229,7 +231,10 @@ export default {
       const moved = {
         '/api': '/',
         '/api/': '/',
+        '/api/index.md': '/api.md',
         '/api/openapi.json': '/openapi.json',
+        '/docs/openapi.json': '/openapi.json',
+        '/v1/openapi.json': '/openapi.json',
         '/docs/llms.txt': '/llms.txt',
         '/docs/llms-full.txt': '/llms-full.txt',
         '/index.html': '/',
