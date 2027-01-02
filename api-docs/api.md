@@ -15,6 +15,7 @@ Jina AI APIs on three hosts: Reader (`r.jina.ai`), Search (`s.jina.ai`) and the 
 | Inspect charts, figures or tables fail-closed | [MCP read_url / capture_screenshot_url / extract_pdf / decide](https://mcp.jina.ai/v1) · [POST /v1/chat/completions](https://docs.jina.ai/#tag/generative-models/POST/v1/chat/completions) |
 | Run multi-step web research and get a cited Markdown answer | [MCP deep_research](https://mcp.jina.ai/v1?include_tags=research) (opt-in: `?include_tools=deep_research` or `?include_tags=research`) |
 | Call search, read, rerank, dedup, decide, security_check and deep_research (opt-in) as agent tools | [MCP server](https://mcp.jina.ai/v1) |
+| Read MCP server/tool guides or workflow prompts (`web_research`, `verify_claim`, `content_safety_review`) | [MCP resources & prompts](https://mcp.jina.ai/v1) (`jina://docs/server`, `jina://docs/tools`, `jina://docs/api-key`, `jina://tools/{tool}`) |
 | Embed a large dataset asynchronously | [POST /v1/batch/embeddings](https://docs.jina.ai/#tag/batch-embeddings/POST/v1/batch/embeddings) |
 | See which models exist and what they cost | [GET /v1/models](https://docs.jina.ai/#tag/model-list/GET/v1/models) |
 
